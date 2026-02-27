@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اعلان‌ها | تن‌سالم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1ABC9C; --primary-hover: #16A085; --primary-light: rgba(26, 188, 156, 0.1);
+            --dark: #0F1115; --bg-page: #F7F9FB; --white: #FFFFFF;
+            --text-main: #1F2937; --text-muted: #6B7280; --border: #E5E7EB;
+            --success: #22C55E; --success-light: #D1FAE5;
+            --warning: #F59E0B; --warning-light: #FEF3C7;
+            --error: #EF4444; --error-light: #FEE2E2;
+            --info: #3B82F6; --info-light: #DBEAFE;
+            --space-1: 4px; --space-2: 8px; --space-3: 12px;
+            --space-4: 16px; --space-6: 24px; --space-8: 32px;
+            --header-height: 72px; --sidebar-width: 260px;
+            --radius: 8px; --radius-lg: 12px; --shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Vazirmatn', sans-serif; background: var(--bg-page); color: var(--text-main); line-height: 1.6; direction: rtl; text-align: right; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        button { font-family: inherit; border: none; cursor: pointer; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-4); }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-2 { gap: var(--space-2); }
+        .gap-4 { gap: var(--space-4); }
+        .text-primary { color: var(--primary); }
+        .text-muted { color: var(--text-muted); }
+        .text-sm { font-size: 0.875rem; }
+        .font-bold { font-weight: 700; }
+        .w-full { width: 100%; }
+        .hidden { display: none; }
+        .card { background: var(--white); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow); border: 1px solid var(--border); }
+        .badge { padding: 4px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: 600; display: inline-block; }
+        .badge-success { background: var(--success-light); color: #065F46; }
+        .badge-warning { background: var(--warning-light); color: #92400E; }
+        .badge-error { background: var(--error-light); color: #991B1B; }
+        .badge-info { background: var(--info-light); color: #1E40AF; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: var(--space-3) var(--space-6); border-radius: var(--radius); font-weight: 500; font-size: 0.95rem; transition: all 0.2s; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-outline { background: white; border: 1px solid var(--border); color: var(--text-main); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+        .btn-sm { padding: var(--space-2) var(--space-4); font-size: 0.85rem; }
+        .avatar { width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+        .dashboard { display: flex; min-height: 100vh; }
+        .sidebar { width: var(--sidebar-width); background: var(--white); border-left: 1px solid var(--border); position: fixed; right: 0; top: 0; bottom: 0; z-index: 100; display: flex; flex-direction: column; }
+        .sidebar-header { height: var(--header-height); display: flex; align-items: center; padding: 0 var(--space-6); border-bottom: 1px solid var(--border); }
+        .logo { font-size: 1.5rem; font-weight: 900; color: var(--primary); }
+        .sidebar-nav { flex: 1; padding: var(--space-4) 0; overflow-y: auto; }
+        .nav-item { display: flex; align-items: center; padding: var(--space-3) var(--space-6); color: var(--text-muted); font-weight: 500; transition: all 0.2s; border-right: 3px solid transparent; }
+        .nav-item:hover { background: #F9FAFB; color: var(--text-main); }
+        .nav-item.active { background: var(--primary-light); color: var(--primary); border-right-color: var(--primary); }
+        .nav-icon { margin-left: var(--space-3); width: 20px; text-align: center; font-size: 1.1rem; }
+        .nav-badge { margin-right: auto; background: var(--error); color: white; font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; }
+        .main-content { margin-right: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; }
+        .top-bar { height: var(--header-height); background: var(--white); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-6); position: sticky; top: 0; z-index: 50; }
+        .content { padding: var(--space-6); flex: 1; max-width: 1200px; margin: 0 auto; width: 100%; }
+        .notifications-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6); flex-wrap: wrap; gap: var(--space-4); }
+        .notification-filters { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+        .filter-btn { padding: var(--space-2) var(--space-4); border: 1px solid var(--border); border-radius: 99px; font-size: 0.875rem; background: white; cursor: pointer; transition: all 0.2s; }
+        .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .notification-list { display: flex; flex-direction: column; gap: var(--space-4); }
+        .notification-card { display: flex; gap: var(--space-4); padding: var(--space-4); border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--white); transition: all 0.2s; cursor: pointer; }
+        .notification-card:hover { box-shadow: var(--shadow); }
+        .notification-card.unread { background: var(--primary-light); border-color: var(--primary-light); }
+        .notification-card.read { opacity: 0.8; }
+        .notification-icon { width: 56px; height: 56px; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+        .notification-icon.success { background: var(--success-light); color: var(--success); }
+        .notification-icon.warning { background: var(--warning-light); color: var(--warning); }
+        .notification-icon.error { background: var(--error-light); color: var(--error); }
+        .notification-icon.info { background: var(--info-light); color: var(--info); }
+        .notification-content { flex: 1; }
+        .notification-title { font-weight: 600; font-size: 1rem; margin-bottom: var(--space-1); color: var(--text-main); }
+        .notification-message { font-size: 0.875rem; color: var(--text-muted); margin-bottom: var(--space-2); line-height: 1.5; }
+        .notification-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--text-muted); }
+        .notification-actions { display: flex; gap: var(--space-2); }
+        .action-btn { padding: var(--space-2) var(--space-3); border-radius: var(--radius); font-size: 0.75rem; font-weight: 500; }
+        .empty-state { text-align: center; padding: var(--space-16) var(--space-4); }
+        .empty-icon { font-size: 5rem; margin-bottom: var(--space-4); opacity: 0.5; }
+        .empty-title { font-size: 1.25rem; font-weight: 700; margin-bottom: var(--space-2); }
+        .empty-text { color: var(--text-muted); margin-bottom: var(--space-6); }
+        .mobile-toggle { display: none; font-size: 1.5rem; color: var(--text-main); }
+        @media (max-width: 1024px) {
+            .sidebar { transform: translateX(100%); }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-right: 0; width: 100%; }
+            .mobile-toggle { display: block; }
+        }
+        @media (min-width: 768px) { .hidden-mobile { display: block !important; } }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header"><div class="logo">تن‌سالم</div></div>
+            <nav class="sidebar-nav">
+                <a href="employee-dashboard.html" class="nav-item"><span class="nav-icon">🏠</span> داشبورد</a>
+                <a href="employee-services.html" class="nav-item"><span class="nav-icon">🎯</span> خدمات</a>
+                <a href="employee-reservations.html" class="nav-item"><span class="nav-icon">📅</span> رزروهای من<span class="nav-badge">2</span></a>
+                <a href="employee-wallet.html" class="nav-item"><span class="nav-icon">💳</span> کیف پول</a>
+                <a href="employee-history.html" class="nav-item"><span class="nav-icon">📜</span> سوابق</a>
+                <a href="employee-notifications.html" class="nav-item active"><span class="nav-icon">🔔</span> اعلان‌ها<span class="nav-badge">5</span></a>
+                <a href="employee-support.html" class="nav-item"><span class="nav-icon">🎧</span> پشتیبانی</a>
+            </nav>
+            <div style="padding: var(--space-4); border-top: 1px solid var(--border);">
+                <a href="index.html" class="nav-item" style="color: var(--error);"><span class="nav-icon">🚪</span> خروج</a>
+            </div>
+        </aside>
+        <div class="main-content">
+            <header class="top-bar">
+                <div class="flex items-center gap-4">
+                    <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+                    <h1 style="font-size: 1.25rem; font-weight: 700; margin: 0;">اعلان‌ها</h1>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="btn-icon" style="position: relative; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">🔔<span style="position: absolute; top: 8px; left: 8px; width: 8px; height: 8px; background: var(--error); border-radius: 50%; border: 2px solid white;"></span></button>
+                    <div class="flex items-center gap-2">
+                        <div class="hidden-mobile" style="text-align: left; display: none;"><div style="font-weight: 600; font-size: 0.9rem;">علی رضایی</div><div style="font-size: 0.75rem; color: var(--text-muted);">کد پرسنلی: 12345</div></div>
+                        <div class="avatar">ع</div>
+                    </div>
+                </div>
+            </header>
+            <main class="content">
+                <div class="notifications-header">
+                    <div class="notification-filters">
+                        <button class="filter-btn active">همه (5)</button>
+                        <button class="filter-btn">خوانده نشده (3)</button>
+                        <button class="filter-btn">رزروها</button>
+                        <button class="filter-btn">مالی</button>
+                        <button class="filter-btn">سیستمی</button>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="btn btn-outline btn-sm" onclick="markAllRead()">✅ خواندن همه</button>
+                        <button class="btn btn-outline btn-sm" onclick="clearAll()">🗑️ حذف همه</button>
+                    </div>
+                </div>
+                <div class="notification-list">
+                    <div class="notification-card unread" onclick="markAsRead(this)">
+                        <div class="notification-icon success">✅</div>
+                        <div class="notification-content">
+                            <div class="notification-title">رزرو شما تأیید شد</div>
+                            <div class="notification-message">رزرو استخر المپیک برای تاریخ 1403/09/15 ساعت 16:00 تأیید شد. کد استفاده: A7X9K2</div>
+                            <div class="notification-meta">
+                                <span>2 ساعت پیش</span>
+                                <div class="notification-actions">
+                                    <button class="btn btn-primary btn-sm action-btn" onclick="event.stopPropagation(); window.location.href='employee-reservations.html'">مشاهده رزرو</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="notification-card unread" onclick="markAsRead(this)">
+                        <div class="notification-icon info">💰</div>
+                        <div class="notification-content">
+                            <div class="notification-title">تخصیص اعتبار ماهانه</div>
+                            <div class="notification-message">اعتبار رفاهی آذر ماه به مبلغ 850,000 تومان به کیف پول شما اضافه شد.</div>
+                            <div class="notification-meta">
+                                <span>5 روز پیش</span>
+                                <div class="notification-actions">
+                                    <button class="btn btn-outline btn-sm action-btn" onclick="event.stopPropagation(); window.location.href='employee-wallet.html'">مشاهده کیف پول</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="notification-card unread" onclick="markAsRead(this)">
+                        <div class="notification-icon warning">⚠️</div>
+                        <div class="notification-content">
+                            <div class="notification-title">هشدار انقضای اعتبار</div>
+                            <div class="notification-message">اعتبار سازمانی شما تا پایان اسفند 1403 معتبر است. از باقی‌مانده اعتبار استفاده کنید.</div>
+                            <div class="notification-meta">
+                                <span>1 هفته پیش</span>
+                                <div class="notification-actions">
+                                    <button class="btn btn-outline btn-sm action-btn" onclick="event.stopPropagation(); window.location.href='employee-services.html'">مشاهده خدمات</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="notification-card read" onclick="markAsRead(this)">
+                        <div class="notification-icon info">📢</div>
+                        <div class="notification-content">
+                            <div class="notification-title">تعرفه‌های جدید باشگاه‌ها</div>
+                            <div class="notification-message">تعرفه‌های جدید باشگاه‌های ورزشی از ابتدای آذر ماه اعمال شده است.</div>
+                            <div class="notification-meta">
+                                <span>1403/09/01</span>
+                                <div class="notification-actions">
+                                    <button class="btn btn-outline btn-sm action-btn" onclick="event.stopPropagation();">مشاهده جزئیات</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="notification-card read" onclick="markAsRead(this)">
+                        <div class="notification-icon success">↩️</div>
+                        <div class="notification-content">
+                            <div class="notification-title">بازگشت وجه انجام شد</div>
+                            <div class="notification-message">مبلغ 200,000 تومان بابت لغو رزرو باشگاه به کیف پول شما بازگردانده شد.</div>
+                            <div class="notification-meta">
+                                <span>1403/08/28</span>
+                                <div class="notification-actions">
+                                    <button class="btn btn-outline btn-sm action-btn" onclick="event.stopPropagation(); window.location.href='employee-wallet.html'">مشاهده تراکنش</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script>
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+        document.addEventListener('click', function(e) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-toggle');
+            if (window.innerWidth <= 1024) {
+                if (!sidebar.contains(e.target) && !toggle.contains(e.target)) { sidebar.classList.remove('open'); }
+            }
+        });
+        const navItems = document.querySelectorAll('.nav-item');
+        const currentPath = window.location.pathname.split('/').pop();
+        navItems.forEach(item => {
+            const href = item.getAttribute('href');
+            if (href === currentPath) { navItems.forEach(i => i.classList.remove('active')); item.classList.add('active'); }
+        });
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        function markAsRead(card) {
+            if (card.classList.contains('unread')) {
+                card.classList.remove('unread');
+                card.classList.add('read');
+            }
+        }
+        function markAllRead() {
+            document.querySelectorAll('.notification-card.unread').forEach(card => {
+                card.classList.remove('unread');
+                card.classList.add('read');
+            });
+            alert('همه اعلان‌ها به عنوان خوانده شده علامت‌گذاری شدند');
+        }
+        function clearAll() {
+            if (confirm('آیا مطمئن هستید که می‌خواهید همه اعلان‌ها را حذف کنید؟')) {
+                document.querySelectorAll('.notification-card').forEach(card => card.remove());
+            }
+        }
+    </script>
+    <style>@media(min-width: 768px) { .hidden-mobile { display: block !important; } }</style>
+</body>
+</html>

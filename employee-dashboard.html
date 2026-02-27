@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل کارمند | تن‌سالم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================
+           DESIGN TOKENS
+           ========================================= */
+        :root {
+            --primary: #1ABC9C;
+            --primary-hover: #16A085;
+            --primary-light: rgba(26, 188, 156, 0.1);
+            --dark: #0F1115;
+            --bg-page: #F7F9FB;
+            --white: #FFFFFF;
+            --text-main: #1F2937;
+            --text-muted: #6B7280;
+            --border: #E5E7EB;
+            --success: #22C55E;
+            --warning: #F59E0B;
+            --error: #EF4444;
+            --info: #3B82F6;
+            
+            --space-1: 4px; --space-2: 8px; --space-3: 12px;
+            --space-4: 16px; --space-6: 24px; --space-8: 32px;
+            
+            --header-height: 72px;
+            --sidebar-width: 260px;
+            --radius: 8px;
+            --radius-lg: 12px;
+            --shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Vazirmatn', sans-serif; background: var(--bg-page); color: var(--text-main); line-height: 1.6; direction: rtl; text-align: right; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        button { font-family: inherit; border: none; cursor: pointer; }
+        
+        /* Utilities */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-4); }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-2 { gap: var(--space-2); }
+        .gap-4 { gap: var(--space-4); }
+        .text-primary { color: var(--primary); }
+        .text-muted { color: var(--text-muted); }
+        .text-sm { font-size: 0.875rem; }
+        .text-lg { font-size: 1.125rem; }
+        .font-bold { font-weight: 700; }
+        .w-full { width: 100%; }
+        .hidden { display: none; }
+        .grid { display: grid; }
+        .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+        /* Components */
+        .card { background: var(--white); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow); border: 1px solid var(--border); }
+        .badge { padding: 4px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: 600; display: inline-block; }
+        .badge-success { background: #D1FAE5; color: #065F46; }
+        .badge-warning { background: #FEF3C7; color: #92400E; }
+        .badge-error { background: #FEE2E2; color: #991B1B; }
+        .badge-info { background: #DBEAFE; color: #1E40AF; }
+        
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: var(--space-3) var(--space-6); border-radius: var(--radius); font-weight: 500; font-size: 0.95rem; transition: all 0.2s; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-outline { background: white; border: 1px solid var(--border); color: var(--text-main); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+        .btn-sm { padding: var(--space-2) var(--space-4); font-size: 0.85rem; }
+        .btn-block { width: 100%; }
+
+        .avatar { width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+
+        /* Layout */
+        .dashboard { display: flex; min-height: 100vh; }
+        .sidebar { width: var(--sidebar-width); background: var(--white); border-left: 1px solid var(--border); position: fixed; right: 0; top: 0; bottom: 0; z-index: 100; display: flex; flex-direction: column; }
+        .sidebar-header { height: var(--header-height); display: flex; align-items: center; padding: 0 var(--space-6); border-bottom: 1px solid var(--border); }
+        .logo { font-size: 1.5rem; font-weight: 900; color: var(--primary); }
+        .sidebar-nav { flex: 1; padding: var(--space-4) 0; overflow-y: auto; }
+        .nav-item { display: flex; align-items: center; padding: var(--space-3) var(--space-6); color: var(--text-muted); font-weight: 500; transition: all 0.2s; border-right: 3px solid transparent; }
+        .nav-item:hover { background: #F9FAFB; color: var(--text-main); }
+        .nav-item.active { background: var(--primary-light); color: var(--primary); border-right-color: var(--primary); }
+        .nav-icon { margin-left: var(--space-3); width: 20px; text-align: center; font-size: 1.1rem; }
+        .nav-badge { margin-right: auto; background: var(--error); color: white; font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; }
+        
+        .main-content { margin-right: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; }
+        .top-bar { height: var(--header-height); background: var(--white); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-6); position: sticky; top: 0; z-index: 50; }
+        .content { padding: var(--space-6); flex: 1; max-width: 1200px; margin: 0 auto; width: 100%; }
+
+        /* Employee Specific */
+        .wallet-card { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%); color: white; }
+        .wallet-label { font-size: 0.875rem; opacity: 0.9; }
+        .wallet-amount { font-size: 2rem; font-weight: 800; margin: var(--space-2) 0; }
+        .wallet-detail { display: flex; justify-content: space-between; padding: var(--space-2) 0; border-top: 1px solid rgba(255,255,255,0.2); margin-top: var(--space-3); font-size: 0.875rem; }
+        
+        .service-card { cursor: pointer; transition: transform 0.2s; }
+        .service-card:hover { transform: translateY(-4px); }
+        .service-image { width: 100%; height: 160px; background: #F3F4F6; border-radius: var(--radius); margin-bottom: var(--space-4); display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+        .service-title { font-weight: 700; margin-bottom: var(--space-2); }
+        .service-meta { display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-3); }
+        .service-price { font-weight: 800; color: var(--primary); font-size: 1.1rem; }
+        
+        .reservation-card { border-right: 4px solid var(--primary); }
+        .reservation-card.used { border-right-color: var(--success); }
+        .reservation-card.cancelled { border-right-color: var(--error); }
+        .qr-code { width: 120px; height: 120px; background: white; border: 2px solid var(--border); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; margin: var(--space-4) auto; }
+        
+        .transaction-item { display: flex; justify-content: space-between; align-items: center; padding: var(--space-3) 0; border-bottom: 1px solid #F3F4F6; }
+        .transaction-item:last-child { border-bottom: none; }
+        .transaction-info { flex: 1; }
+        .transaction-amount { font-weight: 700; }
+        .transaction-amount.negative { color: var(--error); }
+        .transaction-amount.positive { color: var(--success); }
+        
+        .notification-item { display: flex; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid #F3F4F6; }
+        .notification-item:last-child { border-bottom: none; }
+        .notification-item.unread { background: #F9FAFB; margin: 0 calc(-1 * var(--space-6)); padding: var(--space-3) var(--space-6); }
+        .notification-icon { width: 40px; height: 40px; background: var(--primary-light); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        
+        .mobile-toggle { display: none; font-size: 1.5rem; color: var(--text-main); }
+        
+        /* Tabs */
+        .tabs { display: flex; gap: var(--space-2); border-bottom: 1px solid var(--border); margin-bottom: var(--space-6); }
+        .tab { padding: var(--space-3) var(--space-4); font-weight: 500; color: var(--text-muted); border-bottom: 2px solid transparent; cursor: pointer; }
+        .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+        @media (max-width: 1024px) {
+            .sidebar { transform: translateX(100%); }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-right: 0; width: 100%; }
+            .mobile-toggle { display: block; }
+            .grid-cols-2, .grid-cols-3 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">تن‌سالم</div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="employee-dashboard.html" class="nav-item active">
+                    <span class="nav-icon">🏠</span> داشبورد
+                </a>
+                <a href="employee-services.html" class="nav-item">
+                    <span class="nav-icon">🎯</span> خدمات
+                </a>
+                <a href="employee-reservations.html" class="nav-item">
+                    <span class="nav-icon">📅</span> رزروهای من
+                    <span class="nav-badge">2</span>
+                </a>
+                <a href="employee-wallet.html" class="nav-item">
+                    <span class="nav-icon">💳</span> کیف پول
+                </a>
+                <a href="employee-history.html" class="nav-item">
+                    <span class="nav-icon">📜</span> سوابق
+                </a>
+                <a href="employee-notifications.html" class="nav-item">
+                    <span class="nav-icon">🔔</span> اعلان‌ها
+                    <span class="nav-badge">5</span>
+                </a>
+                <a href="employee-support.html" class="nav-item">
+                    <span class="nav-icon">🎧</span> پشتیبانی
+                </a>
+            </nav>
+            <div style="padding: var(--space-4); border-top: 1px solid var(--border);">
+                <a href="index.html" class="nav-item" style="color: var(--error);">
+                    <span class="nav-icon">🚪</span> خروج
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="flex items-center gap-4">
+                    <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+                    <h1 style="font-size: 1.25rem; font-weight: 700; margin: 0;">پنل کارمند</h1>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="btn-icon" style="position: relative; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: transparent;">
+                        🔔
+                        <span style="position: absolute; top: 8px; left: 8px; width: 8px; height: 8px; background: var(--error); border-radius: 50%; border: 2px solid white;"></span>
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <div class="hidden-mobile" style="text-align: left; display: none;">
+                            <div style="font-weight: 600; font-size: 0.9rem;">علی رضایی</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">کد پرسنلی: 12345</div>
+                        </div>
+                        <div class="avatar">ع</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <main class="content">
+                
+                <!-- Wallet Overview -->
+                <section class="grid grid-cols-3" style="gap: var(--space-6); margin-bottom: var(--space-8);">
+                    <div class="card wallet-card" style="grid-column: span 2;">
+                        <div class="wallet-label">موجودی کل کیف پول</div>
+                        <div class="wallet-amount">2,450,000 تومان</div>
+                        <div class="wallet-detail">
+                            <span>سهم سازمان:</span>
+                            <span style="font-weight: 700;">1,500,000 تومان</span>
+                        </div>
+                        <div class="wallet-detail">
+                            <span>سهم شخصی:</span>
+                            <span style="font-weight: 700;">950,000 تومان</span>
+                        </div>
+                        <div style="margin-top: var(--space-4);">
+                            <button class="btn btn-outline" style="border-color: white; color: white; margin-left: var(--space-2);">شارژ کیف پول</button>
+                            <button class="btn btn-outline" style="border-color: white; color: white;">درخواست تسویه</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 class="font-bold" style="margin-bottom: var(--space-4);">اعتبار دوره جاری</h3>
+                        <div style="text-align: center; padding: var(--space-4) 0;">
+                            <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary);">850,000</div>
+                            <div class="text-muted text-sm">تومان قابل استفاده</div>
+                        </div>
+                        <div class="text-center text-sm text-muted">
+                            انقضا: پایان اسفند 1403
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Active Reservations -->
+                <section style="margin-bottom: var(--space-8);">
+                    <div class="flex justify-between items-center" style="margin-bottom: var(--space-4);">
+                        <h2 class="font-bold" style="font-size: 1.25rem;">رزروهای فعال</h2>
+                        <a href="employee-reservations.html" class="text-primary text-sm">مشاهده همه</a>
+                    </div>
+                    
+                    <div class="grid grid-cols-2" style="gap: var(--space-4);">
+                        <div class="card reservation-card">
+                            <div class="flex justify-between items-center" style="margin-bottom: var(--space-3);">
+                                <span class="badge badge-success">تأیید شده</span>
+                                <span class="text-muted text-sm">1403/09/15</span>
+                            </div>
+                            <h3 class="font-bold" style="margin-bottom: var(--space-2);">استخر المپیک</h3>
+                            <p class="text-muted text-sm" style="margin-bottom: var(--space-4);">ساعت: 16:00 - 18:00</p>
+                            <div class="qr-code">
+                                <span style="font-size: 3rem;">📱</span>
+                            </div>
+                            <button class="btn btn-primary btn-block">نمایش کد استفاده</button>
+                            <button class="btn btn-outline btn-block" style="margin-top: var(--space-2);">لغو رزرو</button>
+                        </div>
+
+                        <div class="card reservation-card">
+                            <div class="flex justify-between items-center" style="margin-bottom: var(--space-3);">
+                                <span class="badge badge-warning">در انتظار</span>
+                                <span class="text-muted text-sm">1403/09/18</span>
+                            </div>
+                            <h3 class="font-bold" style="margin-bottom: var(--space-2);">باشگاه ورزشی پاور</h3>
+                            <p class="text-muted text-sm" style="margin-bottom: var(--space-4);">عضویت ماهانه</p>
+                            <div class="qr-code">
+                                <span style="font-size: 3rem;">⏳</span>
+                            </div>
+                            <button class="btn btn-primary btn-block" disabled>در انتظار تأیید</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Services -->
+                <section style="margin-bottom: var(--space-8);">
+                    <div class="flex justify-between items-center" style="margin-bottom: var(--space-4);">
+                        <h2 class="font-bold" style="font-size: 1.25rem;">خدمات پیشنهادی</h2>
+                        <a href="employee-services.html" class="text-primary text-sm">مشاهده همه</a>
+                    </div>
+                    
+                    <div class="grid grid-cols-3" style="gap: var(--space-4);">
+                        <div class="card service-card">
+                            <div class="service-image">🏊</div>
+                            <h3 class="service-title">استخر و سونا</h3>
+                            <p class="text-muted text-sm">مرکز ورزشی المپیک</p>
+                            <div class="service-meta">
+                                <span class="service-price">150,000 تومان</span>
+                                <span class="badge badge-info">20% تخفیف</span>
+                            </div>
+                        </div>
+
+                        <div class="card service-card">
+                            <div class="service-image">🏋️</div>
+                            <h3 class="service-title">باشگاه بدنسازی</h3>
+                            <p class="text-muted text-sm">باشگاه پاور فیتنس</p>
+                            <div class="service-meta">
+                                <span class="service-price">450,000 تومان</span>
+                                <span class="badge badge-info">ماهانه</span>
+                            </div>
+                        </div>
+
+                        <div class="card service-card">
+                            <div class="service-image">🦷</div>
+                            <h3 class="service-title">چکاپ دندانپزشکی</h3>
+                            <p class="text-muted text-sm">کلینیک سلامت</p>
+                            <div class="service-meta">
+                                <span class="service-price">300,000 تومان</span>
+                                <span class="badge badge-success">رایگان</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recent Transactions -->
+                <section style="margin-bottom: var(--space-8);">
+                    <div class="flex justify-between items-center" style="margin-bottom: var(--space-4);">
+                        <h2 class="font-bold" style="font-size: 1.25rem;">تراکنش‌های اخیر</h2>
+                        <a href="employee-wallet.html" class="text-primary text-sm">مشاهده همه</a>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="transaction-item">
+                            <div class="transaction-info">
+                                <div class="font-bold">رزرو استخر المپیک</div>
+                                <div class="text-muted text-sm">1403/09/10</div>
+                            </div>
+                            <div class="transaction-amount negative">-150,000 تومان</div>
+                        </div>
+                        <div class="transaction-item">
+                            <div class="transaction-info">
+                                <div class="font-bold">تخصیص اعتبار سازمانی</div>
+                                <div class="text-muted text-sm">1403/09/01</div>
+                            </div>
+                            <div class="transaction-amount positive">+850,000 تومان</div>
+                        </div>
+                        <div class="transaction-item">
+                            <div class="transaction-info">
+                                <div class="font-bold">لغو رزرو باشگاه</div>
+                                <div class="text-muted text-sm">1403/08/28</div>
+                            </div>
+                            <div class="transaction-amount positive">+200,000 تومان</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Notifications Preview -->
+                <section>
+                    <div class="flex justify-between items-center" style="margin-bottom: var(--space-4);">
+                        <h2 class="font-bold" style="font-size: 1.25rem;">اعلان‌های اخیر</h2>
+                        <a href="employee-notifications.html" class="text-primary text-sm">مشاهده همه</a>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="notification-item unread">
+                            <div class="notification-icon">✅</div>
+                            <div style="flex: 1;">
+                                <div class="font-bold">رزرو شما تأیید شد</div>
+                                <div class="text-muted text-sm">استخر المپیک - 15 آذر 1403</div>
+                            </div>
+                            <div class="text-muted text-sm">2 ساعت پیش</div>
+                        </div>
+                        <div class="notification-item unread">
+                            <div class="notification-icon">💰</div>
+                            <div style="flex: 1;">
+                                <div class="font-bold">اعتبار ماهانه تخصیص یافت</div>
+                                <div class="text-muted text-sm">مبلغ: 850,000 تومان</div>
+                            </div>
+                            <div class="text-muted text-sm">5 روز پیش</div>
+                        </div>
+                        <div class="notification-item">
+                            <div class="notification-icon">⚠️</div>
+                            <div style="flex: 1;">
+                                <div class="font-bold">هشدار انقضای اعتبار</div>
+                                <div class="text-muted text-sm">اعتبار شما تا پایان ماه منقضی می‌شود</div>
+                            </div>
+                            <div class="text-muted text-sm">1 هفته پیش</div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        
+        document.addEventListener('click', function(e) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-toggle');
+            if (window.innerWidth <= 1024) {
+                if (!sidebar.contains(e.target) && !toggle.contains(e.target)) {
+                    sidebar.classList.remove('open');
+                }
+            }
+        });
+
+        // Active nav item
+        const navItems = document.querySelectorAll('.nav-item');
+        const currentPath = window.location.pathname.split('/').pop();
+        navItems.forEach(item => {
+            const href = item.getAttribute('href');
+            if (href === currentPath) {
+                navItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+            }
+        });
+    </script>
+    
+    <style>
+        @media(min-width: 768px) { .hidden-mobile { display: block !important; } }
+    </style>
+</body>
+</html>

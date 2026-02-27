@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تن‌سالم | پلتفرم هوشمند رفاه سازمانی</title>
+    <meta name="description" content="راهکار هوشمند ارائه خدمات رفاهی به کارکنان. مدیریت متمرکز برای سازمان‌ها و دسترسی آسان برای کارکنان.">
+    
+    <!-- Import Vazirmatn Font for Modern Persian Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           1. CSS Variables & Reset
+           ========================================= */
+        :root {
+            /* Palette */
+            --primary-accent: #1ABC9C;
+            --primary-hover: #16A085;
+            --dark-bg: #0F1115;
+            --light-bg: #F7F9FB;
+            --white: #FFFFFF;
+            --text-main: #0F1115;
+            --text-light: #F9FAFB;
+            --text-muted: #A2A6AB;
+            --border-color: #E5E7EB;
+            
+            /* Spacing */
+            --container-width: 1200px;
+            --section-padding: 80px 0;
+            --header-height: 80px;
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-smooth: 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* =========================================
+           2. Utilities & Components
+           ========================================= */
+        .container {
+            width: 100%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            border: none;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-accent);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-dark {
+            background-color: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline-dark:hover {
+            background-color: var(--white);
+            color: var(--dark-bg);
+        }
+
+        .btn-outline-primary {
+            background-color: transparent;
+            border: 2px solid var(--primary-accent);
+            color: var(--primary-accent);
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--primary-accent);
+            color: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--dark-bg);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+            font-size: 1.1rem;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color var(--transition-fast);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 0 3px rgba(26, 188, 156, 0.1);
+        }
+
+        .success-message {
+            display: none;
+            background-color: #D1FAE5;
+            color: #065F46;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+            border: 1px solid #34D399;
+        }
+
+        /* =========================================
+           3. Header / Navbar
+           ========================================= */
+        header {
+            background-color: var(--dark-bg);
+            height: var(--header-height);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--white);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--primary-accent);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: 0.95rem;
+            transition: color var(--transition-fast);
+        }
+
+        .nav-link:hover {
+            color: var(--white);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .login-btn {
+            background-color: rgba(255,255,255,0.1);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: background-color var(--transition-fast);
+        }
+
+        .login-btn:hover {
+            background-color: var(--primary-accent);
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-toggle {
+            display: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* =========================================
+           4. Hero Section
+           ========================================= */
+        .hero {
+            background-color: var(--dark-bg);
+            color: var(--white);
+            padding: 120px 0 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Abstract background decoration */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(26,188,156,0.15) 0%, rgba(15,17,21,0) 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--primary-accent);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        /* =========================================
+           5. Problem Section
+           ========================================= */
+        .problem-section {
+            padding: var(--section-padding);
+            background-color: var(--white);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .problem-card {
+            padding: 30px;
+            background-color: var(--light-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: transform var(--transition-smooth);
+        }
+
+        .problem-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .problem-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .problem-card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .problem-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* =========================================
+           6. Solution & How It Works
+           ========================================= */
+        .solution-section {
+            padding: var(--section-padding);
+            background-color: var(--light-bg);
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+            position: relative;
+        }
+
+        .step-item {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-accent);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin: 0 auto 20px auto;
+        }
+
+        .step-item h3 {
+            margin-bottom: 10px;
+        }
+
+        .step-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* =========================================
+           7. Benefits Section
+           ========================================= */
+        .benefits-section {
+            padding: var(--section-padding);
+            background-color: var(--white);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .benefit-card {
+            padding: 40px 30px;
+            border-radius: 16px;
+            background-color: var(--white);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .benefit-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-accent);
+            border-bottom: 2px solid var(--light-bg);
+            padding-bottom: 15px;
+            display: inline-block;
+        }
+
+        .benefit-list li {
+            margin-bottom: 12px;
+            padding-right: 25px;
+            position: relative;
+            color: var(--text-main);
+        }
+
+        .benefit-list li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: var(--primary-accent);
+            font-weight: bold;
+        }
+
+        /* =========================================
+           8. Forms Section (CTA)
+           ========================================= */
+        .cta-section {
+            padding: var(--section-padding);
+        }
+
+        .form-container {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            max-width: 600px;
+            margin: 0 auto;
+            border-top: 5px solid var(--primary-accent);
+        }
+
+        .form-container.secondary {
+            border-top-color: #3B82F6; /* Different accent for secondary form */
+            margin-top: 60px;
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* =========================================
+           9. Login Access Section
+           ========================================= */
+        .login-access-section {
+            background-color: var(--dark-bg);
+            color: var(--white);
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .login-access-section p {
+            margin-bottom: 20px;
+            color: var(--text-muted);
+        }
+
+        /* =========================================
+           10. FAQ Section
+           ========================================= */
+        .faq-section {
+            padding: var(--section-padding);
+            background-color: var(--light-bg);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background-color: var(--white);
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            user-select: none;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--primary-accent);
+            transition: transform var(--transition-fast);
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height var(--transition-smooth);
+            padding: 0 20px;
+            color: var(--text-muted);
+        }
+
+        .faq-item.active .faq-answer {
+            padding-bottom: 20px;
+            max-height: 200px; /* Approximate max height */
+        }
+
+        /* =========================================
+           11. Footer
+           ========================================= */
+        footer {
+            background-color: var(--dark-bg);
+            color: var(--text-muted);
+            padding: 60px 0 20px 0;
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-accent);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* =========================================
+           Responsive Design
+           ========================================= */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none; /* In a real scenario, implement a mobile drawer */
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">تن<span>سالم</span></a>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#about" class="nav-link">درباره ما</a></li>
+                    <li><a href="#services" class="nav-link">خدمات</a></li>
+                    <li><a href="#org-form" class="nav-link">برای سازمان‌ها</a></li>
+                    <li><a href="#center-form" class="nav-link">برای مراکز</a></li>
+                    <li><a href="#faq" class="nav-link">سوالات متداول</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="/login" class="login-btn">ورود کاربران</a>
+                <div class="mobile-toggle">☰</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>راهکار هوشمند ارائه خدمات رفاهی به <span>کارکنان</span></h1>
+            <p>
+                تن‌سالم پلتفرمی جامع برای مدیریت متمرکز خدمات رفاهی سازمان‌هاست. ما پلی میان سازمان‌های پیشرو و بهترین مراکز تفریحی، ورزشی و درمانی ایجاد می‌کنیم تا تجربه‌ای لذت‌بخش برای کارکنان شما رقم بزنیم.
+            </p>
+            <div class="hero-buttons">
+                <a href="#org-form" class="btn btn-primary">ثبت نام سازمان</a>
+                <a href="/login" class="btn btn-outline-dark">ورود به پنل کاربری</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section" id="about">
+        <div class="container">
+            <h2 class="section-title">چالش‌های فعلی سازمان‌ها</h2>
+            <p class="section-subtitle">مدیریت خدمات رفاهی سنتی دیگر پاسخگوی نیازهای نسل جدید نیست.</p>
+            
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <span class="problem-icon">📉</span>
+                    <h3>مدیریت پیچیده</h3>
+                    <p>پیگیری دستی بن‌های خرید، هماهنگی با مراکز مختلف و کاغذبازی‌های اداری زمان زیادی از تیم HR می‌گیرد.</p>
+                </div>
+                <div class="problem-card">
+                    <span class="problem-icon">😐</span>
+                    <h3>مشارکت پایین</h3>
+                    <p>کارکنان اغلب از خدمات ارائه شده استقبال نمی‌کنند زیرا فرآیند استفاده از آن‌ها دشوار یا محدود است.</p>
+                </div>
+                <div class="problem-card">
+                    <span class="problem-icon">🔗</span>
+                    <h3>عدم دسترسی ساختاریافته</h3>
+                    <p>نبود یک لیست متمرکز و تایید شده از مراکز معتبر باعث سردرگمی کارکنان در انتخاب خدمات می‌شود.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution-section" id="services">
+        <div class="container">
+            <h2 class="section-title">چرا تن‌سالم؟</h2>
+            <p class="section-subtitle">ما فرآیند پیچیده رفاه سازمانی را به یک تجربه ساده و دیجیتال تبدیل کرده‌ایم.</p>
+
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">۱</div>
+                    <h3>ثبت نام سازمان</h3>
+                    <p>سازمان شما در کمتر از ۲۴ ساعت در پلتفرم فعال شده و پنل اختصاصی دریافت می‌کند.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">۲</div>
+                    <h3>دسترسی کارکنان</h3>
+                    <p>کارکنان با کد ملی یا ایمیل سازمانی وارد شده و به شبکه گسترده مراکز دسترسی پیدا می‌کنند.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">۳</div>
+                    <h3>استفاده از خدمات</h3>
+                    <p>رزرو آنلاین، تخفیف‌های ویژه و گزارش‌دهی خودکار برای تمام تراکنش‌ها.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="container">
+            <h2 class="section-title">مزایا برای همه ذینفعان</h2>
+            <div class="benefits-grid">
+                <!-- For Organizations -->
+                <div class="benefit-card">
+                    <h3>برای سازمان‌ها</h3>
+                    <ul class="benefit-list">
+                        <li>افزایش رضایت و بهره‌وری کارکنان</li>
+                        <li>داشبورد مدیریتی شفاف و دقیق</li>
+                        <li>حذف پیچیدگی‌های اجرایی و عملیاتی</li>
+                        <li>کاهش هزینه‌های سربار رفاهی</li>
+                    </ul>
+                </div>
+                <!-- For Employees -->
+                <div class="benefit-card">
+                    <h3>برای کارکنان</h3>
+                    <ul class="benefit-list">
+                        <li>دسترسی آسان و ۲۴ ساعته به خدمات</li>
+                        <li>تنوع بالای خدمات (ورزشی، درمانی، تفریحی)</li>
+                        <li>تجربه کاربری ساده و بدون دردسر</li>
+                        <li>تخفیف‌های انحصاری سازمانی</li>
+                    </ul>
+                </div>
+                <!-- For Centers -->
+                <div class="benefit-card">
+                    <h3>برای مراکز</h3>
+                    <ul class="benefit-list">
+                        <li>دسترسی به مشتریان سازمانی (B2B)</li>
+                        <li>جریان درآمدی پایدار و منظم</li>
+                        <li>همکاری آسان و بدون واسطه</li>
+                        <li>معرفی برند به هزاران کارمند</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main CTA: Organization Form -->
+    <section class="cta-section" id="org-form">
+        <div class="container">
+            <div class="form-container">
+                <h2>درخواست همکاری سازمان‌ها</h2>
+                <p style="text-align: center; margin-bottom: 20px; color: var(--text-muted);">فرم زیر را تکمیل کنید تا کارشناسان ما با شما تماس بگیرند.</p>
+                
+                <form id="orgForm" onsubmit="handleFormSubmit(event, 'orgSuccess')">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">نام سازمان / شرکت</label>
+                            <input type="text" class="form-input" required placeholder="مثال: شرکت فناوری اطلاعات...">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">تعداد پرسنل</label>
+                            <select class="form-input">
+                                <option>۱۰۰ - ۵۰۰ نفر</option>
+                                <option>۵۰۰ - ۱۰۰۰ نفر</option>
+                                <option>بیش از ۱۰۰۰ نفر</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">نام مسئول تماس</label>
+                            <input type="text" class="form-input" required placeholder="نام و نام خانوادگی">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">شماره موبایل</label>
+                            <input type="tel" class="form-input" required placeholder="0912...">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">ایمیل سازمانی</label>
+                        <input type="email" class="form-input" required placeholder="name@company.com">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">ثبت درخواست همکاری</button>
+                    
+                    <div id="orgSuccess" class="success-message">
+                        درخواست شما با موفقیت ثبت شد. کارشناسان ما به زودی با شما تماس خواهند گرفت.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secondary CTA: Center Form -->
+    <section class="cta-section" style="background-color: var(--light-bg);" id="center-form">
+        <div class="container">
+            <div class="form-container secondary">
+                <h2>پیوستن مراکز و باشگاه‌ها</h2>
+                <p style="text-align: center; margin-bottom: 20px; color: var(--text-muted);">اگر صاحب کسب‌وکار هستید، به شبکه تن‌سالم بپیوندید.</p>
+                
+                <form id="centerForm" onsubmit="handleFormSubmit(event, 'centerSuccess')">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">نام مرکز / باشگاه</label>
+                            <input type="text" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">نوع خدمات</label>
+                            <select class="form-input">
+                                <option>باشگاه ورزشی</option>
+                                <option>استخر و سونا</option>
+                                <option>کلینیک درمانی</option>
+                                <option>تفریحی و گردشگری</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">نام مسئول</label>
+                            <input type="text" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">شماره تماس</label>
+                            <input type="tel" class="form-input" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">شهر</label>
+                        <input type="text" class="form-input" required placeholder="مثال: تهران">
+                    </div>
+                    <button type="submit" class="btn btn-outline-primary" style="width: 100%;">ثبت نام مرکز</button>
+
+                    <div id="centerSuccess" class="success-message">
+                        درخواست عضویت شما ثبت شد. پس از بررسی مدارک با شما تماس می‌گیریم.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Access Section -->
+    <section class="login-access-section">
+        <div class="container">
+            <h2>اگر عضو هستید، وارد حساب کاربری خود شوید</h2>
+            <p>دسترسی به پنل مدیریت، رزرو خدمات و پیگیری درخواست‌ها</p>
+            <a href="/login" class="btn btn-primary">ورود به حساب کاربری</a>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="container faq-container">
+            <h2 class="section-title">سوالات متداول</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">چگونه می‌توانیم سازمان خود را ثبت نام کنیم؟</div>
+                <div class="faq-answer">
+                    کافیست فرم بالای صفحه را پر کنید. کارشناسان فروش ما در کمتر از ۲۴ ساعت با شما تماس گرفته و مراحل اداری و فنی را توضیح می‌دهند.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">آیا استفاده از پلتفرم برای کارکنان رایگان است؟</div>
+                <div class="faq-answer">
+                    بله، ثبت‌نام و استفاده از پنل کاربری برای کارکنان کاملاً رایگان است. هزینه خدمات بر اساس تعرفه مراکز و تخفیف‌های سازمانی محاسبه می‌شود.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">چه مدت طول می‌کشد تا سیستم راه‌اندازی شود؟</div>
+                <div class="faq-answer">
+                    فرآیند راه‌اندازی و تعریف کارکنان در سیستم معمولاً بین ۱ تا ۳ روز کاری زمان می‌برد.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">مراکز طرف قرارداد شما کدامند؟</div>
+                <div class="faq-answer">
+                    ما با صدها مرکز معتبر در سراسر کشور شامل باشگاه‌های زنجیره‌ای، استخرها، کلینیک‌های فیزیوتراپی و مراکز تفریحی قرارداد داریم. لیست کامل پس از ثبت نام سازمان قابل مشاهده است.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>درباره تن‌سالم</h4>
+                    <p>تن‌سالم پلتفرمی پیشرو در حوزه سلامت و رفاه سازمانی است که با هدف ارتقای کیفیت زندگی کاری و ساده‌سازی فرآیندهای اداری تاسیس شده است.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>دسترسی سریع</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">صفحه اصلی</a></li>
+                        <li><a href="#about">درباره ما</a></li>
+                        <li><a href="#org-form">همکاری با سازمان‌ها</a></li>
+                        <li><a href="#center-form">همکاری با مراکز</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>تماس با ما</h4>
+                    <ul class="footer-links">
+                        <li>تلفن: ۰۲۱-۸۸۸۸۸۸۸۸</li>
+                        <li>ایمیل: info@tansalem.ir</li>
+                        <li>آدرس: تهران، خیابان ولیعصر، برج فناوری</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>تمامی حقوق برای تن‌سالم محفوظ است © ۱۴۰۳</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // FAQ Accordion Logic
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // Close all other items
+                document.querySelectorAll('.faq-item').forEach(i => {
+                    i.classList.remove('active');
+                });
+
+                // Toggle current item
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Form Submission Handler
+        function handleFormSubmit(event, successId) {
+            event.preventDefault();
+            
+            const btn = event.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            
+            // Simulate loading state
+            btn.innerText = 'در حال ارسال...';
+            btn.disabled = true;
+            btn.style.opacity = '0.7';
+
+            setTimeout(() => {
+                // Show success message
+                document.getElementById(successId).style.display = 'block';
+                
+                // Reset form
+                event.target.reset();
+                
+                // Reset button
+                btn.innerText = originalText;
+                btn.disabled = false;
+                btn.style.opacity = '1';
+                
+                // Scroll to success message
+                document.getElementById(successId).scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 1500);
+        }
+
+        // Mobile Menu Toggle (Simple Implementation)
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+
+        mobileToggle.addEventListener('click', () => {
+            // In a production environment, you would toggle a class to slide in a drawer
+            // For this single file demo, we'll just toggle display for simplicity
+            if (navMenu.style.display === 'flex') {
+                navMenu.style.display = 'none';
+            } else {
+                navMenu.style.display = 'flex';
+                navMenu.style.flexDirection = 'column';
+                navMenu.style.position = 'absolute';
+                navMenu.style.top = '80px';
+                navMenu.style.left = '0';
+                navMenu.style.width = '100%';
+                navMenu.style.backgroundColor = '#0F1115';
+                navMenu.style.padding = '20px';
+                navMenu.style.borderBottom = '1px solid rgba(255,255,255,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>

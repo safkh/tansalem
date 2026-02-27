@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سوابق من | تن‌سالم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1ABC9C; --primary-hover: #16A085; --primary-light: rgba(26, 188, 156, 0.1);
+            --dark: #0F1115; --bg-page: #F7F9FB; --white: #FFFFFF;
+            --text-main: #1F2937; --text-muted: #6B7280; --border: #E5E7EB;
+            --success: #22C55E; --success-light: #D1FAE5;
+            --warning: #F59E0B; --warning-light: #FEF3C7;
+            --error: #EF4444; --error-light: #FEE2E2;
+            --info: #3B82F6; --info-light: #DBEAFE;
+            --space-1: 4px; --space-2: 8px; --space-3: 12px;
+            --space-4: 16px; --space-6: 24px; --space-8: 32px;
+            --header-height: 72px; --sidebar-width: 260px;
+            --radius: 8px; --radius-lg: 12px; --shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Vazirmatn', sans-serif; background: var(--bg-page); color: var(--text-main); line-height: 1.6; direction: rtl; text-align: right; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        button { font-family: inherit; border: none; cursor: pointer; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-4); }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-2 { gap: var(--space-2); }
+        .gap-4 { gap: var(--space-4); }
+        .text-primary { color: var(--primary); }
+        .text-muted { color: var(--text-muted); }
+        .text-sm { font-size: 0.875rem; }
+        .font-bold { font-weight: 700; }
+        .w-full { width: 100%; }
+        .hidden { display: none; }
+        .grid { display: grid; }
+        .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+        .card { background: var(--white); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow); border: 1px solid var(--border); }
+        .badge { padding: 4px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: 600; display: inline-block; }
+        .badge-success { background: var(--success-light); color: #065F46; }
+        .badge-warning { background: var(--warning-light); color: #92400E; }
+        .badge-error { background: var(--error-light); color: #991B1B; }
+        .badge-info { background: var(--info-light); color: #1E40AF; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: var(--space-3) var(--space-6); border-radius: var(--radius); font-weight: 500; font-size: 0.95rem; transition: all 0.2s; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-outline { background: white; border: 1px solid var(--border); color: var(--text-main); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+        .btn-sm { padding: var(--space-2) var(--space-4); font-size: 0.85rem; }
+        .avatar { width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+        .dashboard { display: flex; min-height: 100vh; }
+        .sidebar { width: var(--sidebar-width); background: var(--white); border-left: 1px solid var(--border); position: fixed; right: 0; top: 0; bottom: 0; z-index: 100; display: flex; flex-direction: column; }
+        .sidebar-header { height: var(--header-height); display: flex; align-items: center; padding: 0 var(--space-6); border-bottom: 1px solid var(--border); }
+        .logo { font-size: 1.5rem; font-weight: 900; color: var(--primary); }
+        .sidebar-nav { flex: 1; padding: var(--space-4) 0; overflow-y: auto; }
+        .nav-item { display: flex; align-items: center; padding: var(--space-3) var(--space-6); color: var(--text-muted); font-weight: 500; transition: all 0.2s; border-right: 3px solid transparent; }
+        .nav-item:hover { background: #F9FAFB; color: var(--text-main); }
+        .nav-item.active { background: var(--primary-light); color: var(--primary); border-right-color: var(--primary); }
+        .nav-icon { margin-left: var(--space-3); width: 20px; text-align: center; font-size: 1.1rem; }
+        .nav-badge { margin-right: auto; background: var(--error); color: white; font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; }
+        .main-content { margin-right: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; }
+        .top-bar { height: var(--header-height); background: var(--white); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-6); position: sticky; top: 0; z-index: 50; }
+        .content { padding: var(--space-6); flex: 1; max-width: 1200px; margin: 0 auto; width: 100%; }
+        .tabs { display: flex; gap: var(--space-2); border-bottom: 1px solid var(--border); margin-bottom: var(--space-6); overflow-x: auto; }
+        .tab { padding: var(--space-3) var(--space-6); font-weight: 500; color: var(--text-muted); border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; }
+        .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+        .history-timeline { position: relative; padding-right: var(--space-8); }
+        .history-timeline::before { content: ''; position: absolute; right: var(--space-3); top: 0; bottom: 0; width: 2px; background: var(--border); }
+        .history-item { position: relative; padding-bottom: var(--space-6); padding-right: var(--space-4); }
+        .history-item:last-child { padding-bottom: 0; }
+        .history-dot { position: absolute; right: calc(-1 * var(--space-8) + var(--space-3)); width: 16px; height: 16px; border-radius: 50%; background: var(--white); border: 3px solid var(--primary); }
+        .history-item.reservation .history-dot { background: var(--info); border-color: var(--info); }
+        .history-item.payment .history-dot { background: var(--error); border-color: var(--error); }
+        .history-item.refund .history-dot { background: var(--success); border-color: var(--success); }
+        .history-item.approval .history-dot { background: var(--warning); border-color: var(--warning); }
+        .history-card { background: var(--white); border-radius: var(--radius-lg); padding: var(--space-4); border: 1px solid var(--border); margin-right: var(--space-4); }
+        .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3); }
+        .history-title { font-weight: 600; font-size: 1rem; }
+        .history-time { font-size: 0.75rem; color: var(--text-muted); }
+        .history-details { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-2); font-size: 0.875rem; color: var(--text-muted); }
+        .filter-bar { display: flex; gap: var(--space-4); margin-bottom: var(--space-6); flex-wrap: wrap; align-items: center; }
+        .filter-select { padding: var(--space-3) var(--space-4); border: 1px solid var(--border); border-radius: var(--radius); font-family: inherit; font-size: 0.9rem; background: white; }
+        .mobile-toggle { display: none; font-size: 1.5rem; color: var(--text-main); }
+        .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); margin-bottom: var(--space-8); }
+        .stat-box { text-align: center; padding: var(--space-4); }
+        .stat-number { font-size: 2rem; font-weight: 800; color: var(--primary); }
+        .stat-label { font-size: 0.875rem; color: var(--text-muted); }
+        @media (max-width: 1024px) {
+            .sidebar { transform: translateX(100%); }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-right: 0; width: 100%; }
+            .mobile-toggle { display: block; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .history-details { grid-template-columns: 1fr; }
+        }
+        @media (min-width: 768px) { .hidden-mobile { display: block !important; } }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header"><div class="logo">تن‌سالم</div></div>
+            <nav class="sidebar-nav">
+                <a href="employee-dashboard.html" class="nav-item"><span class="nav-icon">🏠</span> داشبورد</a>
+                <a href="employee-services.html" class="nav-item"><span class="nav-icon">🎯</span> خدمات</a>
+                <a href="employee-reservations.html" class="nav-item"><span class="nav-icon">📅</span> رزروهای من<span class="nav-badge">2</span></a>
+                <a href="employee-wallet.html" class="nav-item"><span class="nav-icon">💳</span> کیف پول</a>
+                <a href="employee-history.html" class="nav-item active"><span class="nav-icon">📜</span> سوابق</a>
+                <a href="employee-notifications.html" class="nav-item"><span class="nav-icon">🔔</span> اعلان‌ها<span class="nav-badge">5</span></a>
+                <a href="employee-support.html" class="nav-item"><span class="nav-icon">🎧</span> پشتیبانی</a>
+            </nav>
+            <div style="padding: var(--space-4); border-top: 1px solid var(--border);">
+                <a href="index.html" class="nav-item" style="color: var(--error);"><span class="nav-icon">🚪</span> خروج</a>
+            </div>
+        </aside>
+        <div class="main-content">
+            <header class="top-bar">
+                <div class="flex items-center gap-4">
+                    <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+                    <h1 style="font-size: 1.25rem; font-weight: 700; margin: 0;">سوابق من</h1>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="btn-icon" style="position: relative; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">🔔<span style="position: absolute; top: 8px; left: 8px; width: 8px; height: 8px; background: var(--error); border-radius: 50%; border: 2px solid white;"></span></button>
+                    <div class="flex items-center gap-2">
+                        <div class="hidden-mobile" style="text-align: left; display: none;"><div style="font-weight: 600; font-size: 0.9rem;">علی رضایی</div><div style="font-size: 0.75rem; color: var(--text-muted);">کد پرسنلی: 12345</div></div>
+                        <div class="avatar">ع</div>
+                    </div>
+                </div>
+            </header>
+            <main class="content">
+                <section class="stats-row">
+                    <div class="card stat-box"><div class="stat-number">24</div><div class="stat-label">کل رزروها</div></div>
+                    <div class="card stat-box"><div class="stat-number">18</div><div class="stat-label">استفاده شده</div></div>
+                    <div class="card stat-box"><div class="stat-number">3</div><div class="stat-label">لغو شده</div></div>
+                    <div class="card stat-box"><div class="stat-number">1</div><div class="stat-label">عدم مراجعه</div></div>
+                </section>
+                <div class="filter-bar">
+                    <select class="filter-select"><option>همه انواع سوابق</option><option>رزروها</option><option>پرداخت‌ها</option><option>بازگشت وجه</option><option>تأییدیه‌ها</option></select>
+                    <select class="filter-select"><option>همه خدمات</option><option>استخر و سونا</option><option>باشگاه ورزشی</option><option>دندانپزشکی</option></select>
+                    <select class="filter-select"><option>بازه زمانی</option><option>ماه اخیر</option><option>3 ماه اخیر</option><option>6 ماه اخیر</option><option>سال جاری</option></select>
+                    <button class="btn btn-outline btn-sm">📥 خروجی اکسل</button>
+                </div>
+                <div class="tabs">
+                    <div class="tab active">همه سوابق</div>
+                    <div class="tab">رزروها</div>
+                    <div class="tab">مالی</div>
+                    <div class="tab">تأییدیه‌ها</div>
+                </div>
+                <section class="history-timeline">
+                    <div class="history-item reservation">
+                        <div class="history-dot"></div>
+                        <div class="history-card">
+                            <div class="history-header">
+                                <span class="history-title">🏊 رزرو استخر المپیک</span>
+                                <span class="badge badge-success">تأیید شده</span>
+                            </div>
+                            <div class="history-details">
+                                <span>📅 1403/09/10</span>
+                                <span>💰 150,000 تومان</span>
+                                <span>🏢 مرکز ورزشی المپیک</span>
+                                <span>🎫 کد: R001</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="history-item payment">
+                        <div class="history-dot"></div>
+                        <div class="history-card">
+                            <div class="history-header">
+                                <span class="history-title">💰 کسر از کیف پول</span>
+                                <span class="badge badge-error">برداشت</span>
+                            </div>
+                            <div class="history-details">
+                                <span>📅 1403/09/10</span>
+                                <span>💰 150,000- تومان</span>
+                                <span>منبع: سهم سازمان</span>
+                                <span>مانده: 1,350,000 تومان</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="history-item approval">
+                        <div class="history-dot"></div>
+                        <div class="history-card">
+                            <div class="history-header">
+                                <span class="history-title">✅ تأیید رزرو توسط مرکز</span>
+                                <span class="badge badge-warning">تأییدیه</span>
+                            </div>
+                            <div class="history-details">
+                                <span>📅 1403/09/10</span>
+                                <span>🏢 مرکز ورزشی المپیک</span>
+                                <span>🎫 کد: R001</span>
+                                <span>⏰ 16:00 - 18:00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="history-item refund">
+                        <div class="history-dot"></div>
+                        <div class="history-card">
+                            <div class="history-header">
+                                <span class="history-title">↩️ بازگشت وجه - لغو رزرو</span>
+                                <span class="badge badge-success">واریز</span>
+                            </div>
+                            <div class="history-details">
+                                <span>📅 1403/08/28</span>
+                                <span>💰 200,000+ تومان</span>
+                                <span>علت: لغو توسط کاربر</span>
+                                <span>🎫 کد: R089</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="history-item reservation">
+                        <div class="history-dot"></div>
+                        <div class="history-card">
+                            <div class="history-header">
+                                <span class="history-title">🦷 چکاپ دندانپزشکی</span>
+                                <span class="badge badge-success">استفاده شده</span>
+                            </div>
+                            <div class="history-details">
+                                <span>📅 1403/08/20</span>
+                                <span>💰 رایگان</span>
+                                <span>🏢 کلینیک سلامت دندان</span>
+                                <span>🎫 کد: R075</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="history-item approval">
+                        <div class="history-dot"></div>
+                        <div class="history-card">
+                            <div class="history-header">
+                                <span class="history-title">💼 تخصیص اعتبار ماهانه</span>
+                                <span class="badge badge-info">واریز سازمانی</span>
+                            </div>
+                            <div class="history-details">
+                                <span>📅 1403/09/01</span>
+                                <span>💰 850,000+ تومان</span>
+                                <span>دوره: آذر 1403</span>
+                                <span>منبع: سازمان</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <div class="flex justify-center" style="margin-top: var(--space-8);"><button class="btn btn-outline">بارگذاری سوابق بیشتر</button></div>
+            </main>
+        </div>
+    </div>
+    <script>
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+        document.addEventListener('click', function(e) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-toggle');
+            if (window.innerWidth <= 1024) {
+                if (!sidebar.contains(e.target) && !toggle.contains(e.target)) { sidebar.classList.remove('open'); }
+            }
+        });
+        const navItems = document.querySelectorAll('.nav-item');
+        const currentPath = window.location.pathname.split('/').pop();
+        navItems.forEach(item => {
+            const href = item.getAttribute('href');
+            if (href === currentPath) { navItems.forEach(i => i.classList.remove('active')); item.classList.add('active'); }
+        });
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+    <style>@media(min-width: 768px) { .hidden-mobile { display: block !important; } }</style>
+</body>
+</html>

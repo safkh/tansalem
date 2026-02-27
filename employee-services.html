@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدمات | تن‌سالم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================
+           DESIGN TOKENS
+           ========================================= */
+        :root {
+            --primary: #1ABC9C;
+            --primary-hover: #16A085;
+            --primary-light: rgba(26, 188, 156, 0.1);
+            --dark: #0F1115;
+            --bg-page: #F7F9FB;
+            --white: #FFFFFF;
+            --text-main: #1F2937;
+            --text-muted: #6B7280;
+            --border: #E5E7EB;
+            --success: #22C55E;
+            --warning: #F59E0B;
+            --error: #EF4444;
+            --info: #3B82F6;
+            
+            --space-1: 4px; --space-2: 8px; --space-3: 12px;
+            --space-4: 16px; --space-6: 24px; --space-8: 32px;
+            
+            --header-height: 72px;
+            --sidebar-width: 260px;
+            --radius: 8px;
+            --radius-lg: 12px;
+            --shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Vazirmatn', sans-serif; background: var(--bg-page); color: var(--text-main); line-height: 1.6; direction: rtl; text-align: right; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        button { font-family: inherit; border: none; cursor: pointer; }
+        
+        /* Utilities */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-4); }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-2 { gap: var(--space-2); }
+        .gap-4 { gap: var(--space-4); }
+        .text-primary { color: var(--primary); }
+        .text-muted { color: var(--text-muted); }
+        .text-sm { font-size: 0.875rem; }
+        .text-lg { font-size: 1.125rem; }
+        .font-bold { font-weight: 700; }
+        .w-full { width: 100%; }
+        .hidden { display: none; }
+        .grid { display: grid; }
+        .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+        /* Components */
+        .card { background: var(--white); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow); border: 1px solid var(--border); }
+        .badge { padding: 4px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: 600; display: inline-block; }
+        .badge-success { background: #D1FAE5; color: #065F46; }
+        .badge-warning { background: #FEF3C7; color: #92400E; }
+        .badge-error { background: #FEE2E2; color: #991B1B; }
+        .badge-info { background: #DBEAFE; color: #1E40AF; }
+        .badge-purple { background: #F3E8FF; color: #7E22CE; }
+        
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: var(--space-3) var(--space-6); border-radius: var(--radius); font-weight: 500; font-size: 0.95rem; transition: all 0.2s; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-outline { background: white; border: 1px solid var(--border); color: var(--text-main); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+        .btn-sm { padding: var(--space-2) var(--space-4); font-size: 0.85rem; }
+        .btn-block { width: 100%; }
+        .btn-icon { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .btn-icon:hover { background: #F3F4F6; }
+
+        .avatar { width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+
+        /* Layout */
+        .dashboard { display: flex; min-height: 100vh; }
+        .sidebar { width: var(--sidebar-width); background: var(--white); border-left: 1px solid var(--border); position: fixed; right: 0; top: 0; bottom: 0; z-index: 100; display: flex; flex-direction: column; }
+        .sidebar-header { height: var(--header-height); display: flex; align-items: center; padding: 0 var(--space-6); border-bottom: 1px solid var(--border); }
+        .logo { font-size: 1.5rem; font-weight: 900; color: var(--primary); }
+        .sidebar-nav { flex: 1; padding: var(--space-4) 0; overflow-y: auto; }
+        .nav-item { display: flex; align-items: center; padding: var(--space-3) var(--space-6); color: var(--text-muted); font-weight: 500; transition: all 0.2s; border-right: 3px solid transparent; }
+        .nav-item:hover { background: #F9FAFB; color: var(--text-main); }
+        .nav-item.active { background: var(--primary-light); color: var(--primary); border-right-color: var(--primary); }
+        .nav-icon { margin-left: var(--space-3); width: 20px; text-align: center; font-size: 1.1rem; }
+        .nav-badge { margin-right: auto; background: var(--error); color: white; font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; }
+        
+        .main-content { margin-right: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; }
+        .top-bar { height: var(--header-height); background: var(--white); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-6); position: sticky; top: 0; z-index: 50; }
+        .content { padding: var(--space-6); flex: 1; max-width: 1200px; margin: 0 auto; width: 100%; }
+
+        /* Services Page Specific */
+        .search-bar {
+            display: flex;
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+            flex-wrap: wrap;
+        }
+        .search-input {
+            flex: 1;
+            min-width: 250px;
+            padding: var(--space-3) var(--space-4);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+        .filter-select {
+            padding: var(--space-3) var(--space-4);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 0.95rem;
+            background: white;
+            min-width: 150px;
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: var(--space-2);
+            margin-bottom: var(--space-6);
+            overflow-x: auto;
+            padding-bottom: var(--space-2);
+        }
+        .category-tab {
+            padding: var(--space-3) var(--space-6);
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 99px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .category-tab:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .category-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .service-card {
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .service-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #F3F4F6 0%, #E5E7EB 100%);
+            border-radius: var(--radius);
+            margin-bottom: var(--space-4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        .service-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: var(--space-2);
+        }
+        .service-center {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-bottom: var(--space-3);
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+        }
+        .service-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: var(--space-3);
+            border-top: 1px solid #F3F4F6;
+        }
+        .service-price {
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+        .service-original-price {
+            text-decoration: line-through;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-left: var(--space-2);
+        }
+        .service-type {
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            background: #F3F4F6;
+            border-radius: 4px;
+            color: var(--text-muted);
+        }
+
+        .service-detail-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-4);
+        }
+        .service-detail-modal.active {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            border-radius: var(--radius-lg);
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-header {
+            padding: var(--space-6);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-body {
+            padding: var(--space-6);
+        }
+        .modal-footer {
+            padding: var(--space-6);
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: var(--space-4);
+            justify-content: flex-end;
+        }
+        .close-modal {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F3F4F6;
+            cursor: pointer;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+        }
+        .info-item {
+            background: #F9FAFB;
+            padding: var(--space-4);
+            border-radius: var(--radius);
+        }
+        .info-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: var(--space-1);
+        }
+        .info-value {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-2);
+            margin-top: var(--space-4);
+        }
+        .time-slot {
+            padding: var(--space-3);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            text-align: center;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .time-slot:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .time-slot.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .time-slot.disabled {
+            background: #F3F4F6;
+            color: var(--text-muted);
+            cursor: not-allowed;
+            border-color: var(--border);
+        }
+
+        .wallet-balance {
+            background: var(--primary-light);
+            padding: var(--space-4);
+            border-radius: var(--radius);
+            margin-bottom: var(--space-6);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .wallet-balance-text {
+            color: var(--primary-hover);
+            font-weight: 600;
+        }
+
+        .mobile-toggle { display: none; font-size: 1.5rem; color: var(--text-main); }
+        
+        @media (max-width: 1024px) {
+            .sidebar { transform: translateX(100%); }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-right: 0; width: 100%; }
+            .mobile-toggle { display: block; }
+            .grid-cols-3, .grid-cols-4 { grid-template-columns: 1fr; }
+            .grid-cols-2 { grid-template-columns: 1fr; }
+            .info-grid { grid-template-columns: 1fr; }
+            .time-slots { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (min-width: 768px) { .hidden-mobile { display: block !important; } }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">تن‌سالم</div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="employee-dashboard.html" class="nav-item">
+                    <span class="nav-icon">🏠</span> داشبورد
+                </a>
+                <a href="employee-services.html" class="nav-item active">
+                    <span class="nav-icon">🎯</span> خدمات
+                </a>
+                <a href="employee-reservations.html" class="nav-item">
+                    <span class="nav-icon">📅</span> رزروهای من
+                    <span class="nav-badge">2</span>
+                </a>
+                <a href="employee-wallet.html" class="nav-item">
+                    <span class="nav-icon">💳</span> کیف پول
+                </a>
+                <a href="employee-history.html" class="nav-item">
+                    <span class="nav-icon">📜</span> سوابق
+                </a>
+                <a href="employee-notifications.html" class="nav-item">
+                    <span class="nav-icon">🔔</span> اعلان‌ها
+                    <span class="nav-badge">5</span>
+                </a>
+                <a href="employee-support.html" class="nav-item">
+                    <span class="nav-icon">🎧</span> پشتیبانی
+                </a>
+            </nav>
+            <div style="padding: var(--space-4); border-top: 1px solid var(--border);">
+                <a href="index.html" class="nav-item" style="color: var(--error);">
+                    <span class="nav-icon">🚪</span> خروج
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="flex items-center gap-4">
+                    <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+                    <h1 style="font-size: 1.25rem; font-weight: 700; margin: 0;">خدمات رفاهی</h1>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="btn-icon" style="position: relative;">
+                        🔔
+                        <span style="position: absolute; top: 8px; left: 8px; width: 8px; height: 8px; background: var(--error); border-radius: 50%; border: 2px solid white;"></span>
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <div class="hidden-mobile" style="text-align: left; display: none;">
+                            <div style="font-weight: 600; font-size: 0.9rem;">علی رضایی</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">کد پرسنلی: 12345</div>
+                        </div>
+                        <div class="avatar">ع</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <main class="content">
+                
+                <!-- Wallet Balance Alert -->
+                <div class="wallet-balance">
+                    <div>
+                        <div class="text-sm text-muted">موجودی قابل استفاده</div>
+                        <div class="wallet-balance-text" style="font-size: 1.25rem; font-weight: 800;">2,450,000 تومان</div>
+                    </div>
+                    <a href="employee-wallet.html" class="btn btn-sm btn-outline">مشاهده کیف پول</a>
+                </div>
+
+                <!-- Search & Filter -->
+                <div class="search-bar">
+                    <input type="text" class="search-input" placeholder="جستجوی خدمات، مراکز...">
+                    <select class="filter-select">
+                        <option>همه دسته‌بندی‌ها</option>
+                        <option>ورزشی</option>
+                        <option>درمانی</option>
+                        <option>تفریحی</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>همه شهرها</option>
+                        <option>تهران</option>
+                        <option>اصفهان</option>
+                        <option>مشهد</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>مرتب‌سازی</option>
+                        <option>پربازدیدترین</option>
+                        <option>ارزان‌ترین</option>
+                        <option>گران‌ترین</option>
+                    </select>
+                </div>
+
+                <!-- Category Tabs -->
+                <div class="category-tabs">
+                    <div class="category-tab active">همه خدمات</div>
+                    <div class="category-tab">🏊 استخر و سونا</div>
+                    <div class="category-tab">🏋️ باشگاه ورزشی</div>
+                    <div class="category-tab">🦷 دندانپزشکی</div>
+                    <div class="category-tab">🏥 پزشکی</div>
+                    <div class="category-tab">🎳 تفریحی</div>
+                    <div class="category-tab">🧘 یوگا و پیلاتس</div>
+                </div>
+
+                <!-- Services Grid -->
+                <div class="grid grid-cols-3" style="gap: var(--space-6);">
+                    
+                    <!-- Service Card 1 -->
+                    <div class="card service-card" onclick="openModal('service1')">
+                        <div class="service-image">🏊</div>
+                        <h3 class="service-title">استخر و سونا المپیک</h3>
+                        <div class="service-center">📍 مرکز ورزشی المپیک</div>
+                        <div class="flex gap-2" style="margin-bottom: var(--space-3);">
+                            <span class="badge badge-info">جلسه‌ای</span>
+                            <span class="badge badge-success">تخفیف ویژه</span>
+                        </div>
+                        <p class="text-muted text-sm" style="margin-bottom: var(--space-4);">
+                            استخر نیمه‌المپیک، سونا خشک و بخار، جکوزی
+                        </p>
+                        <div class="service-meta">
+                            <div>
+                                <span class="service-original-price">200,000</span>
+                                <span class="service-price">150,000 تومان</span>
+                            </div>
+                            <span class="badge badge-purple">25% تخفیف</span>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 2 -->
+                    <div class="card service-card" onclick="openModal('service2')">
+                        <div class="service-image">🏋️</div>
+                        <h3 class="service-title">عضویت باشگاه پاور</h3>
+                        <div class="service-center">📍 باشگاه پاور فیتنس</div>
+                        <div class="flex gap-2" style="margin-bottom: var(--space-3);">
+                            <span class="badge badge-info">ماهانه</span>
+                            <span class="badge badge-warning">ظرفیت محدود</span>
+                        </div>
+                        <p class="text-muted text-sm" style="margin-bottom: var(--space-4);">
+                            دستگاه‌های پیشرفته، مربی خصوصی، سانس بانوان
+                        </p>
+                        <div class="service-meta">
+                            <div>
+                                <span class="service-original-price">600,000</span>
+                                <span class="service-price">450,000 تومان</span>
+                            </div>
+                            <span class="badge badge-purple">25% تخفیف</span>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 3 -->
+                    <div class="card service-card" onclick="openModal('service3')">
+                        <div class="service-image">🦷</div>
+                        <h3 class="service-title">چکاپ کامل دندانپزشکی</h3>
+                        <div class="service-center">📍 کلینیک سلامت دندان</div>
+                        <div class="flex gap-2" style="margin-bottom: var(--space-3);">
+                            <span class="badge badge-info">جلسه‌ای</span>
+                            <span class="badge badge-success">رایگان</span>
+                        </div>
+                        <p class="text-muted text-sm" style="margin-bottom: var(--space-4);">
+                            معاینه کامل، جرم‌گیری، مشاوره رایگان
+                        </p>
+                        <div class="service-meta">
+                            <div>
+                                <span class="service-original-price">400,000</span>
+                                <span class="service-price" style="color: var(--success);">رایگان</span>
+                            </div>
+                            <span class="badge badge-success">100% تخفیف</span>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 4 -->
+                    <div class="card service-card" onclick="openModal('service4')">
+                        <div class="service-image">🧘</div>
+                        <h3 class="service-title">کلاس یوگا و مدیتیشن</h3>
+                        <div class="service-center">📍 مرکز آرامش ذهن</div>
+                        <div class="flex gap-2" style="margin-bottom: var(--space-3);">
+                            <span class="badge badge-info">هفتگی</span>
+                            <span class="badge badge-info">گروهی</span>
+                        </div>
+                        <p class="text-muted text-sm" style="margin-bottom: var(--space-4);">
+                            کلاس‌های هفتگی، مربی متخصص، محیط آرام
+                        </p>
+                        <div class="service-meta">
+                            <div>
+                                <span class="service-original-price">350,000</span>
+                                <span class="service-price">280,000 تومان</span>
+                            </div>
+                            <span class="badge badge-purple">20% تخفیف</span>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 5 -->
+                    <div class="card service-card" onclick="openModal('service5')">
+                        <div class="service-image">🏥</div>
+                        <h3 class="service-title">چکاپ کامل پزشکی</h3>
+                        <div class="service-center">📍 بیمارستان تخصصی مهر</div>
+                        <div class="flex gap-2" style="margin-bottom: var(--space-3);">
+                            <span class="badge badge-info">سالانه</span>
+                            <span class="badge badge-success">پوشش کامل</span>
+                        </div>
+                        <p class="text-muted text-sm" style="margin-bottom: var(--space-4);">
+                            آزمایش خون، نوار قلب، معاینه عمومی
+                        </p>
+                        <div class="service-meta">
+                            <div>
+                                <span class="service-original-price">1,200,000</span>
+                                <span class="service-price">800,000 تومان</span>
+                            </div>
+                            <span class="badge badge-purple">33% تخفیف</span>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 6 -->
+                    <div class="card service-card" onclick="openModal('service6')">
+                        <div class="service-image">🎳</div>
+                        <h3 class="service-title">بلیط سینما و تئاتر</h3>
+                        <div class="service-center">📍 سینماهای شهر</div>
+                        <div class="flex gap-2" style="margin-bottom: var(--space-3);">
+                            <span class="badge badge-info">تفریحی</span>
+                            <span class="badge badge-info">خانوادگی</span>
+                        </div>
+                        <p class="text-muted text-sm" style="margin-bottom: var(--space-4);">
+                            بلیط تمام سینماهای تهران با تخفیف ویژه
+                        </p>
+                        <div class="service-meta">
+                            <div>
+                                <span class="service-original-price">100,000</span>
+                                <span class="service-price">70,000 تومان</span>
+                            </div>
+                            <span class="badge badge-purple">30% تخفیف</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex justify-center items-center" style="margin-top: var(--space-8); gap: var(--space-2);">
+                    <button class="btn btn-outline btn-sm">قبلی</button>
+                    <button class="btn btn-primary btn-sm">1</button>
+                    <button class="btn btn-outline btn-sm">2</button>
+                    <button class="btn btn-outline btn-sm">3</button>
+                    <span class="text-muted">...</span>
+                    <button class="btn btn-outline btn-sm">10</button>
+                    <button class="btn btn-outline btn-sm">بعدی</button>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Service Detail Modal -->
+    <div class="service-detail-modal" id="serviceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="font-bold" style="font-size: 1.5rem;" id="modalTitle">عنوان خدمت</h2>
+                <div class="close-modal" onclick="closeModal()">✕</div>
+            </div>
+            <div class="modal-body">
+                <div class="service-image" style="height: 200px; margin-bottom: var(--space-6);" id="modalImage">🏊</div>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">مرکز ارائه‌دهنده</div>
+                        <div class="info-value">📍 مرکز ورزشی المپیک</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">نوع خدمت</div>
+                        <div class="info-value">جلسه‌ای</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">قیمت اصلی</div>
+                        <div class="info-value" style="text-decoration: line-through; color: var(--text-muted);">200,000 تومان</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">قیمت با تخفیف</div>
+                        <div class="info-value text-primary" style="font-size: 1.25rem;">150,000 تومان</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">ظرفیت باقی‌مانده</div>
+                        <div class="info-value text-success">12 نفر</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">مدت اعتبار</div>
+                        <div class="info-value">30 روز از تاریخ رزرو</div>
+                    </div>
+                </div>
+
+                <h3 class="font-bold" style="margin-bottom: var(--space-4);">توضیحات خدمت</h3>
+                <p class="text-muted" style="margin-bottom: var(--space-6); line-height: 2;">
+                    استخر نیمه‌المپیک با استانداردهای بین‌المللی، سونا خشک و بخار، جکوزی، رختکن مجهز، حوله و قفل.
+                    امکان استفاده از تمام امکانات مرکز به مدت 3 ساعت.
+                </p>
+
+                <h3 class="font-bold" style="margin-bottom: var(--space-4);">انتخاب زمان رزرو</h3>
+                <div class="time-slots">
+                    <div class="time-slot disabled">14:00</div>
+                    <div class="time-slot disabled">14:30</div>
+                    <div class="time-slot">15:00</div>
+                    <div class="time-slot">15:30</div>
+                    <div class="time-slot selected">16:00</div>
+                    <div class="time-slot">16:30</div>
+                    <div class="time-slot">17:00</div>
+                    <div class="time-slot">17:30</div>
+                    <div class="time-slot">18:00</div>
+                    <div class="time-slot">18:30</div>
+                    <div class="time-slot disabled">19:00</div>
+                    <div class="time-slot disabled">19:30</div>
+                </div>
+
+                <div class="wallet-balance" style="margin-top: var(--space-6);">
+                    <div>
+                        <div class="text-sm text-muted">مبلغ قابل پرداخت</div>
+                        <div class="wallet-balance-text" style="font-size: 1.5rem; font-weight: 800;">150,000 تومان</div>
+                    </div>
+                    <div class="text-sm text-muted">
+                        از کیف پول شما کسر می‌شود
+                    </div>
+                </div>
+
+                <div style="background: #FEF3C7; padding: var(--space-4); border-radius: var(--radius); border: 1px solid var(--warning);">
+                    <div class="font-bold" style="color: #92400E; margin-bottom: var(--space-2);">⚠️ قوانین لغو رزرو</div>
+                    <ul class="text-sm" style="color: #92400E; line-height: 2;">
+                        <li>• لغو تا 24 ساعت قبل از زمان رزرو: رایگان</li>
+                        <li>• لغو کمتر از 24 ساعت: 50% جریمه</li>
+                        <li>• عدم مراجعه (No-Show): 70% جریمه</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal()">انصراف</button>
+                <button class="btn btn-primary" onclick="confirmReservation()">تأیید و پرداخت رزرو</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        
+        document.addEventListener('click', function(e) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-toggle');
+            if (window.innerWidth <= 1024) {
+                if (!sidebar.contains(e.target) && !toggle.contains(e.target)) {
+                    sidebar.classList.remove('open');
+                }
+            }
+        });
+
+        // Active nav item
+        const navItems = document.querySelectorAll('.nav-item');
+        const currentPath = window.location.pathname.split('/').pop();
+        navItems.forEach(item => {
+            const href = item.getAttribute('href');
+            if (href === currentPath) {
+                navItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+            }
+        });
+
+        // Category tabs
+        const categoryTabs = document.querySelectorAll('.category-tab');
+        categoryTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                categoryTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Time slots
+        const timeSlots = document.querySelectorAll('.time-slot:not(.disabled)');
+        timeSlots.forEach(slot => {
+            slot.addEventListener('click', function() {
+                timeSlots.forEach(s => s.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // Modal functions
+        function openModal(serviceId) {
+            const modal = document.getElementById('serviceModal');
+            const titles = {
+                'service1': 'استخر و سونا المپیک',
+                'service2': 'عضویت باشگاه پاور',
+                'service3': 'چکاپ کامل دندانپزشکی',
+                'service4': 'کلاس یوگا و مدیتیشن',
+                'service5': 'چکاپ کامل پزشکی',
+                'service6': 'بلیط سینما و تئاتر'
+            };
+            const icons = {
+                'service1': '🏊',
+                'service2': '🏋️',
+                'service3': '🦷',
+                'service4': '🧘',
+                'service5': '🏥',
+                'service6': '🎳'
+            };
+            document.getElementById('modalTitle').textContent = titles[serviceId] || 'خدمت';
+            document.getElementById('modalImage').textContent = icons[serviceId] || '🎯';
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('serviceModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function confirmReservation() {
+            const selectedSlot = document.querySelector('.time-slot.selected');
+            if (!selectedSlot) {
+                alert('لطفاً زمان رزرو را انتخاب کنید');
+                return;
+            }
+            alert('رزرو شما با موفقیت ثبت شد!\nکد استفاده به زودی برای شما ارسال می‌شود.');
+            closeModal();
+        }
+
+        // Close modal on outside click
+        document.getElementById('serviceModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Escape key to close modal
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

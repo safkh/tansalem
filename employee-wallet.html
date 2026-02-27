@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کیف پول | تن‌سالم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================
+           DESIGN TOKENS
+           ========================================= */
+        :root {
+            --primary: #1ABC9C;
+            --primary-hover: #16A085;
+            --primary-light: rgba(26, 188, 156, 0.1);
+            --primary-dark: #148F77;
+            --dark: #0F1115;
+            --bg-page: #F7F9FB;
+            --white: #FFFFFF;
+            --text-main: #1F2937;
+            --text-muted: #6B7280;
+            --border: #E5E7EB;
+            --success: #22C55E;
+            --success-light: #D1FAE5;
+            --warning: #F59E0B;
+            --warning-light: #FEF3C7;
+            --error: #EF4444;
+            --error-light: #FEE2E2;
+            --info: #3B82F6;
+            --info-light: #DBEAFE;
+            --purple: #8B5CF6;
+            --purple-light: #EDE9FE;
+            
+            --space-1: 4px; --space-2: 8px; --space-3: 12px;
+            --space-4: 16px; --space-6: 24px; --space-8: 32px;
+            
+            --header-height: 72px;
+            --sidebar-width: 260px;
+            --radius: 8px;
+            --radius-lg: 12px;
+            --shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Vazirmatn', sans-serif; background: var(--bg-page); color: var(--text-main); line-height: 1.6; direction: rtl; text-align: right; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        button { font-family: inherit; border: none; cursor: pointer; }
+        
+        /* Utilities */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-4); }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .gap-2 { gap: var(--space-2); }
+        .gap-4 { gap: var(--space-4); }
+        .text-primary { color: var(--primary); }
+        .text-muted { color: var(--text-muted); }
+        .text-sm { font-size: 0.875rem; }
+        .text-lg { font-size: 1.125rem; }
+        .text-xl { font-size: 1.25rem; }
+        .font-bold { font-weight: 700; }
+        .w-full { width: 100%; }
+        .hidden { display: none; }
+        .grid { display: grid; }
+        .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+        /* Components */
+        .card { background: var(--white); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow); border: 1px solid var(--border); }
+        .badge { padding: 4px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: 600; display: inline-block; }
+        .badge-success { background: var(--success-light); color: #065F46; }
+        .badge-warning { background: var(--warning-light); color: #92400E; }
+        .badge-error { background: var(--error-light); color: #991B1B; }
+        .badge-info { background: var(--info-light); color: #1E40AF; }
+        .badge-purple { background: var(--purple-light); color: #7E22CE; }
+        .badge-neutral { background: #F3F4F6; color: #374151; }
+        
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: var(--space-3) var(--space-6); border-radius: var(--radius); font-weight: 500; font-size: 0.95rem; transition: all 0.2s; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-outline { background: white; border: 1px solid var(--border); color: var(--text-main); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+        .btn-danger { background: var(--error); color: white; }
+        .btn-danger:hover { background: #DC2626; }
+        .btn-sm { padding: var(--space-2) var(--space-4); font-size: 0.85rem; }
+        .btn-block { width: 100%; }
+        .btn-icon { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .btn-icon:hover { background: #F3F4F6; }
+
+        .avatar { width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+
+        /* Layout */
+        .dashboard { display: flex; min-height: 100vh; }
+        .sidebar { width: var(--sidebar-width); background: var(--white); border-left: 1px solid var(--border); position: fixed; right: 0; top: 0; bottom: 0; z-index: 100; display: flex; flex-direction: column; }
+        .sidebar-header { height: var(--header-height); display: flex; align-items: center; padding: 0 var(--space-6); border-bottom: 1px solid var(--border); }
+        .logo { font-size: 1.5rem; font-weight: 900; color: var(--primary); }
+        .sidebar-nav { flex: 1; padding: var(--space-4) 0; overflow-y: auto; }
+        .nav-item { display: flex; align-items: center; padding: var(--space-3) var(--space-6); color: var(--text-muted); font-weight: 500; transition: all 0.2s; border-right: 3px solid transparent; }
+        .nav-item:hover { background: #F9FAFB; color: var(--text-main); }
+        .nav-item.active { background: var(--primary-light); color: var(--primary); border-right-color: var(--primary); }
+        .nav-icon { margin-left: var(--space-3); width: 20px; text-align: center; font-size: 1.1rem; }
+        .nav-badge { margin-right: auto; background: var(--error); color: white; font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; }
+        
+        .main-content { margin-right: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; }
+        .top-bar { height: var(--header-height); background: var(--white); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-6); position: sticky; top: 0; z-index: 50; }
+        .content { padding: var(--space-6); flex: 1; max-width: 1200px; margin: 0 auto; width: 100%; }
+
+        /* Wallet Page Specific */
+        .wallet-overview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-6);
+            margin-bottom: var(--space-8);
+        }
+
+        .wallet-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .wallet-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .wallet-card-label {
+            font-size: 0.875rem;
+            opacity: 0.9;
+            margin-bottom: var(--space-2);
+        }
+        .wallet-card-amount {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        .wallet-card-detail {
+            display: flex;
+            justify-content: space-between;
+            padding-top: var(--space-4);
+            margin-top: var(--space-4);
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.875rem;
+        }
+
+        .wallet-card.org {
+            background: linear-gradient(135deg, var(--info) 0%, var(--info-dark, #2563EB) 100%);
+        }
+        .wallet-card.personal {
+            background: linear-gradient(135deg, var(--purple) 0%, var(--purple-dark, #7C3AED) 100%);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-4);
+            margin-bottom: var(--space-8);
+        }
+        .stat-card {
+            text-align: center;
+            padding: var(--space-4);
+        }
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin: var(--space-2) 0;
+        }
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+        .stat-trend {
+            font-size: 0.75rem;
+            margin-top: var(--space-1);
+        }
+        .stat-trend.up { color: var(--success); }
+        .stat-trend.down { color: var(--error); }
+
+        .tabs {
+            display: flex;
+            gap: var(--space-2);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: var(--space-6);
+        }
+        .tab {
+            padding: var(--space-3) var(--space-6);
+            font-weight: 500;
+            color: var(--text-muted);
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tab:hover { color: var(--text-main); }
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .transaction-list {
+            display: flex;
+            flex-direction: column;
+        }
+        .transaction-item {
+            display: flex;
+            align-items: center;
+            padding: var(--space-4) 0;
+            border-bottom: 1px solid #F3F4F6;
+            gap: var(--space-4);
+        }
+        .transaction-item:last-child { border-bottom: none; }
+        .transaction-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        .transaction-icon.credit { background: var(--success-light); color: var(--success); }
+        .transaction-icon.debit { background: var(--error-light); color: var(--error); }
+        .transaction-icon.refund { background: var(--info-light); color: var(--info); }
+        .transaction-icon.adjustment { background: var(--warning-light); color: var(--warning); }
+        .transaction-info { flex: 1; }
+        .transaction-title {
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: var(--space-1);
+        }
+        .transaction-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .transaction-amount {
+            font-weight: 700;
+            font-size: 1rem;
+            text-align: left;
+        }
+        .transaction-amount.positive { color: var(--success); }
+        .transaction-amount.negative { color: var(--error); }
+
+        .withdrawal-section {
+            background: var(--purple-light);
+            border: 1px solid var(--purple);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+            margin-bottom: var(--space-8);
+        }
+        .withdrawal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-4);
+        }
+        .withdrawal-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-4);
+            margin-bottom: var(--space-4);
+        }
+        .withdrawal-stat {
+            background: white;
+            padding: var(--space-4);
+            border-radius: var(--radius);
+            text-align: center;
+        }
+        .withdrawal-stat-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--purple);
+        }
+        .withdrawal-stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .credit-policy-box {
+            background: #F9FAFB;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: var(--space-4);
+            margin-top: var(--space-6);
+        }
+        .credit-policy-title {
+            font-weight: 600;
+            margin-bottom: var(--space-3);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        .credit-policy-list {
+            list-style: none;
+        }
+        .credit-policy-list li {
+            padding: var(--space-2) 0;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-2);
+        }
+        .credit-policy-list li::before {
+            content: '•';
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #E5E7EB;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: var(--space-2);
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        .progress-fill.org { background: var(--info); }
+        .progress-fill.personal { background: var(--purple); }
+
+        .mobile-toggle { display: none; font-size: 1.5rem; color: var(--text-main); }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-4);
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-container {
+            background: white;
+            border-radius: var(--radius-lg);
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-header {
+            padding: var(--space-6);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-body { padding: var(--space-6); }
+        .modal-footer {
+            padding: var(--space-6);
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: var(--space-4);
+            justify-content: flex-end;
+        }
+
+        .alert-box {
+            padding: var(--space-4);
+            border-radius: var(--radius);
+            margin-bottom: var(--space-4);
+        }
+        .alert-warning {
+            background: var(--warning-light);
+            color: #92400E;
+            border: 1px solid var(--warning);
+        }
+        .alert-info {
+            background: var(--info-light);
+            color: #1E40AF;
+            border: 1px solid var(--info);
+        }
+        .alert-success {
+            background: var(--success-light);
+            color: #065F46;
+            border: 1px solid var(--success);
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar { transform: translateX(100%); }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-right: 0; width: 100%; }
+            .mobile-toggle { display: block; }
+            .wallet-overview { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .withdrawal-info { grid-template-columns: 1fr; }
+        }
+
+        @media (min-width: 768px) { .hidden-mobile { display: block !important; } }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">تن‌سالم</div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="employee-dashboard.html" class="nav-item">
+                    <span class="nav-icon">🏠</span> داشبورد
+                </a>
+                <a href="employee-services.html" class="nav-item">
+                    <span class="nav-icon">🎯</span> خدمات
+                </a>
+                <a href="employee-reservations.html" class="nav-item">
+                    <span class="nav-icon">📅</span> رزروهای من
+                    <span class="nav-badge">2</span>
+                </a>
+                <a href="employee-wallet.html" class="nav-item active">
+                    <span class="nav-icon">💳</span> کیف پول
+                </a>
+                <a href="employee-history.html" class="nav-item">
+                    <span class="nav-icon">📜</span> سوابق
+                </a>
+                <a href="employee-notifications.html" class="nav-item">
+                    <span class="nav-icon">🔔</span> اعلان‌ها
+                    <span class="nav-badge">5</span>
+                </a>
+                <a href="employee-support.html" class="nav-item">
+                    <span class="nav-icon">🎧</span> پشتیبانی
+                </a>
+            </nav>
+            <div style="padding: var(--space-4); border-top: 1px solid var(--border);">
+                <a href="index.html" class="nav-item" style="color: var(--error);">
+                    <span class="nav-icon">🚪</span> خروج
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="flex items-center gap-4">
+                    <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+                    <h1 style="font-size: 1.25rem; font-weight: 700; margin: 0;">کیف پول من</h1>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="btn-icon" style="position: relative;">
+                        🔔
+                        <span style="position: absolute; top: 8px; left: 8px; width: 8px; height: 8px; background: var(--error); border-radius: 50%; border: 2px solid white;"></span>
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <div class="hidden-mobile" style="text-align: left; display: none;">
+                            <div style="font-weight: 600; font-size: 0.9rem;">علی رضایی</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">کد پرسنلی: 12345</div>
+                        </div>
+                        <div class="avatar">ع</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <main class="content">
+                
+                <!-- Wallet Overview Cards -->
+                <section class="wallet-overview">
+                    <!-- Total Balance -->
+                    <div class="card wallet-card">
+                        <div class="wallet-card-label">موجودی کل کیف پول</div>
+                        <div class="wallet-card-amount">2,450,000 تومان</div>
+                        <div class="wallet-card-detail">
+                            <span>آخرین به‌روزرسانی</span>
+                            <span>1403/09/12</span>
+                        </div>
+                    </div>
+
+                    <!-- Org Credit -->
+                    <div class="card wallet-card org">
+                        <div class="wallet-card-label">سهم سازمان (رفاهی)</div>
+                        <div class="wallet-card-amount">1,500,000 تومان</div>
+                        <div class="wallet-card-detail">
+                            <span>مصرف شده این ماه</span>
+                            <span>350,000 تومان</span>
+                        </div>
+                        <div style="margin-top: var(--space-4);">
+                            <div class="flex justify-between text-sm" style="opacity: 0.9;">
+                                <span>سقف ماهانه: 1,850,000 تومان</span>
+                                <span>81%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill org" style="width: 81%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Personal Credit -->
+                    <div class="card wallet-card personal">
+                        <div class="wallet-card-label">سهم شخصی</div>
+                        <div class="wallet-card-amount">950,000 تومان</div>
+                        <div class="wallet-card-detail">
+                            <span>قابل تسویه</span>
+                            <span>750,000 تومان</span>
+                        </div>
+                        <div style="margin-top: var(--space-4);">
+                            <button class="btn btn-outline" style="border-color: white; color: white; width: 100%;" onclick="openWithdrawModal()">
+                                💰 درخواست تسویه
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Stats Grid -->
+                <section class="stats-grid">
+                    <div class="card stat-card">
+                        <div class="stat-label">اعتبار تخصیص‌یافته (این ماه)</div>
+                        <div class="stat-value">850,000</div>
+                        <div class="stat-trend up">↑ تخصیص خودکار 1403/09/01</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-label">مصرف این ماه</div>
+                        <div class="stat-value">420,000</div>
+                        <div class="stat-trend">از کل اعتبار</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-label">مانده قابل استفاده</div>
+                        <div class="stat-value text-primary">2,030,000</div>
+                        <div class="stat-trend">تا پایان دوره</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-label">انقضای اعتبار</div>
+                        <div class="stat-value text-warning">28 روز</div>
+                        <div class="stat-trend down">پایان اسفند 1403</div>
+                    </div>
+                </section>
+
+                <!-- Withdrawal Section -->
+                <section class="withdrawal-section">
+                    <div class="withdrawal-header">
+                        <div>
+                            <h2 class="font-bold" style="font-size: 1.25rem; color: var(--purple);">💰 درخواست تسویه سهم شخصی</h2>
+                            <p class="text-sm text-muted" style="margin-top: var(--space-1);">مبلغ سهم شخصی شما پس از تأیید HR تسویه می‌شود</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="openWithdrawModal()">ثبت درخواست جدید</button>
+                    </div>
+                    
+                    <div class="withdrawal-info">
+                        <div class="withdrawal-stat">
+                            <div class="withdrawal-stat-value">750,000</div>
+                            <div class="withdrawal-stat-label">قابل تسویه (تومان)</div>
+                        </div>
+                        <div class="withdrawal-stat">
+                            <div class="withdrawal-stat-value">2</div>
+                            <div class="withdrawal-stat-label">درخواست‌های در انتظار</div>
+                        </div>
+                        <div class="withdrawal-stat">
+                            <div class="withdrawal-stat-value">1,200,000</div>
+                            <div class="withdrawal-stat-label">تسویه‌شده (تومان)</div>
+                        </div>
+                    </div>
+
+                    <div class="alert-box alert-info" style="margin: 0;">
+                        <div class="text-sm">
+                            <strong>📋 نکته:</strong> درخواست‌های تسویه در پایان ماه مالی پردازش و به حساب شما واریز می‌شوند.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Transaction History -->
+                <section class="card">
+                    <div class="flex justify-between items-center" style="margin-bottom: var(--space-6);">
+                        <h2 class="font-bold" style="font-size: 1.25rem;">تاریخچه تراکنش‌ها</h2>
+                        <div class="flex gap-2">
+                            <select class="filter-select" style="padding: var(--space-2) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius); font-family: inherit; font-size: 0.85rem;">
+                                <option>همه تراکنش‌ها</option>
+                                <option>واریزی</option>
+                                <option>برداشتی</option>
+                                <option>بازگشت وجه</option>
+                            </select>
+                            <button class="btn btn-outline btn-sm">📥 خروجی اکسل</button>
+                        </div>
+                    </div>
+
+                    <div class="transaction-list">
+                        <!-- Transaction 1 - Debit -->
+                        <div class="transaction-item">
+                            <div class="transaction-icon debit">🏊</div>
+                            <div class="transaction-info">
+                                <div class="transaction-title">رزرو استخر المپیک</div>
+                                <div class="transaction-meta">1403/09/10 • کد رزرو: R001</div>
+                            </div>
+                            <div class="transaction-amount negative">-150,000 تومان</div>
+                        </div>
+
+                        <!-- Transaction 2 - Credit -->
+                        <div class="transaction-item">
+                            <div class="transaction-icon credit">💼</div>
+                            <div class="transaction-info">
+                                <div class="transaction-title">تخصیص اعتبار سازمانی (آذر 1403)</div>
+                                <div class="transaction-meta">1403/09/01 • دوره مالی جدید</div>
+                            </div>
+                            <div class="transaction-amount positive">+850,000 تومان</div>
+                        </div>
+
+                        <!-- Transaction 3 - Refund -->
+                        <div class="transaction-item">
+                            <div class="transaction-icon refund">↩️</div>
+                            <div class="transaction-info">
+                                <div class="transaction-title">بازگشت وجه - لغو رزرو باشگاه</div>
+                                <div class="transaction-meta">1403/08/28 • کد رزرو: R089</div>
+                            </div>
+                            <div class="transaction-amount positive">+200,000 تومان</div>
+                        </div>
+
+                        <!-- Transaction 4 - Adjustment -->
+                        <div class="transaction-item">
+                            <div class="transaction-icon adjustment">⚠️</div>
+                            <div class="transaction-info">
+                                <div class="transaction-title">تنظیم No-Show - بازگشت جزئی</div>
+                                <div class="transaction-meta">1403/08/20 • کد رزرو: R075</div>
+                            </div>
+                            <div class="transaction-amount positive">+135,000 تومان</div>
+                        </div>
+
+                        <!-- Transaction 5 - Debit -->
+                        <div class="transaction-item">
+                            <div class="transaction-icon debit">🦷</div>
+                            <div class="transaction-info">
+                                <div class="transaction-title">چکاپ دندانپزشکی</div>
+                                <div class="transaction-meta">1403/08/15 • کلینیک سلامت</div>
+                            </div>
+                            <div class="transaction-amount negative">-0 تومان</div>
+                        </div>
+
+                        <!-- Transaction 6 - Credit -->
+                        <div class="transaction-item">
+                            <div class="transaction-icon credit">💰</div>
+                            <div class="transaction-info">
+                                <div class="transaction-title">تسویه سهم شخصی (آبان 1403)</div>
+                                <div class="transaction-meta">1403/08/30 • واریز به حساب</div>
+                            </div>
+                            <div class="transaction-amount positive">+1,200,000 تومان</div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center" style="margin-top: var(--space-6);">
+                        <button class="btn btn-outline">مشاهده تراکنش‌های بیشتر</button>
+                    </div>
+                </section>
+
+                <!-- Credit Policy Info -->
+                <section class="credit-policy-box">
+                    <div class="credit-policy-title">
+                        <span>📜</span>
+                        سیاست‌های اعتبار و انقضا
+                    </div>
+                    <ul class="credit-policy-list">
+                        <li>اعتبار سازمانی تا پایان دوره مالی (اسفند 1403) معتبر است</li>
+                        <li>سیاست بازگشت اعتبار: انتقال به ماه بعد با سقف 20%</li>
+                        <li>اعتبار شخصی بدون انقضا باقی می‌ماند</li>
+                        <li>اولویت مصرف: ابتدا سهم سازمان، سپس سهم شخصی</li>
+                        <li>تسویه سهم شخصی فقط از طریق درخواست و تأیید HR امکان‌پذیر است</li>
+                        <li>در صورت لغو رزرو کمتر از 24 ساعت قبل، 50% جریمه کسر می‌شود</li>
+                    </ul>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Withdrawal Modal -->
+    <div class="modal-overlay" id="withdrawModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="font-bold" style="font-size: 1.25rem;">درخواست تسویه سهم شخصی</h3>
+                <div class="btn-icon" onclick="closeWithdrawModal()" style="width: 32px; height: 32px;">✕</div>
+            </div>
+            <div class="modal-body">
+                <div class="alert-box alert-info">
+                    <div class="text-sm">
+                        <strong>💰 موجودی قابل تسویه:</strong> 750,000 تومان
+                    </div>
+                    <div class="text-sm" style="margin-top: var(--space-2);">
+                        <strong>⏰ زمان پردازش:</strong> پایان ماه مالی جاری
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: var(--space-4);">
+                    <label class="form-label" style="display: block; margin-bottom: var(--space-2); font-weight: 500;">مبلغ درخواست (تومان)</label>
+                    <input type="number" class="form-input" id="withdrawAmount" placeholder="مثال: 500000" style="width: 100%; padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius); font-family: inherit; font-size: 1rem;" value="750000">
+                </div>
+
+                <div class="form-group" style="margin-bottom: var(--space-4);">
+                    <label class="form-label" style="display: block; margin-bottom: var(--space-2); font-weight: 500;">شماره شبا</label>
+                    <input type="text" class="form-input" placeholder="IR000000000000000000000000" style="width: 100%; padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius); font-family: inherit; font-size: 1rem; direction: ltr; text-align: left;">
+                </div>
+
+                <div class="alert-box alert-warning" style="margin: 0;">
+                    <div class="text-sm">
+                        <strong>⚠️ توجه:</strong> درخواست تسویه نیاز به تأیید مدیر منابع انسانی دارد و در پایان ماه مالی پردازش می‌شود.
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeWithdrawModal()">انصراف</button>
+                <button class="btn btn-primary" onclick="submitWithdraw()">ثبت درخواست</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        
+        document.addEventListener('click', function(e) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-toggle');
+            if (window.innerWidth <= 1024) {
+                if (!sidebar.contains(e.target) && !toggle.contains(e.target)) {
+                    sidebar.classList.remove('open');
+                }
+            }
+        });
+
+        // Active nav item
+        const navItems = document.querySelectorAll('.nav-item');
+        const currentPath = window.location.pathname.split('/').pop();
+        navItems.forEach(item => {
+            const href = item.getAttribute('href');
+            if (href === currentPath) {
+                navItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+            }
+        });
+
+        // Withdrawal Modal functions
+        function openWithdrawModal() {
+            document.getElementById('withdrawModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeWithdrawModal() {
+            document.getElementById('withdrawModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function submitWithdraw() {
+            const amount = document.getElementById('withdrawAmount').value;
+            if (!amount || amount <= 0) {
+                alert('لطفاً مبلغ معتبر وارد کنید');
+                return;
+            }
+            if (amount > 750000) {
+                alert('مبلغ درخواستی بیشتر از موجودی قابل تسویه است');
+                return;
+            }
+            alert('درخواست تسویه شما با موفقیت ثبت شد.\nمبلغ: ' + parseInt(amount).toLocaleString() + ' تومان\n\nپس از تأیید HR، در پایان ماه واریز می‌شود.');
+            closeWithdrawModal();
+        }
+
+        // Close modal on outside click
+        document.getElementById('withdrawModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeWithdrawModal();
+            }
+        });
+
+        // Escape key to close modal
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeWithdrawModal();
+            }
+        });
+    </script>
+    
+    <style>
+        @media(min-width: 768px) { .hidden-mobile { display: block !important; } }
+    </style>
+</body>
+</html>

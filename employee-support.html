@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پشتیبانی | تن‌سالم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1ABC9C; --primary-hover: #16A085; --primary-light: rgba(26, 188, 156, 0.1);
+            --dark: #0F1115; --bg-page: #F7F9FB; --white: #FFFFFF;
+            --text-main: #1F2937; --text-muted: #6B7280; --border: #E5E7EB;
+            --success: #22C55E; --success-light: #D1FAE5;
+            --warning: #F59E0B; --warning-light: #FEF3C7;
+            --error: #EF4444; --error-light: #FEE2E2;
+            --info: #3B82F6; --info-light: #DBEAFE;
+            --space-1: 4px; --space-2: 8px; --space-3: 12px;
+            --space-4: 16px; --space-6: 24px; --space-8: 32px;
+            --header-height: 72px; --sidebar-width: 260px;
+            --radius: 8px; --radius-lg: 12px; --shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Vazirmatn', sans-serif; background: var(--bg-page); color: var(--text-main); line-height: 1.6; direction: rtl; text-align: right; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        button { font-family: inherit; border: none; cursor: pointer; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-4); }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-2 { gap: var(--space-2); }
+        .gap-4 { gap: var(--space-4); }
+        .text-primary { color: var(--primary); }
+        .text-muted { color: var(--text-muted); }
+        .text-sm { font-size: 0.875rem; }
+        .font-bold { font-weight: 700; }
+        .w-full { width: 100%; }
+        .hidden { display: none; }
+        .grid { display: grid; }
+        .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+        .card { background: var(--white); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow); border: 1px solid var(--border); }
+        .badge { padding: 4px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: 600; display: inline-block; }
+        .badge-success { background: var(--success-light); color: #065F46; }
+        .badge-warning { background: var(--warning-light); color: #92400E; }
+        .badge-error { background: var(--error-light); color: #991B1B; }
+        .badge-info { background: var(--info-light); color: #1E40AF; }
+        .badge-neutral { background: #F3F4F6; color: #374151; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: var(--space-3) var(--space-6); border-radius: var(--radius); font-weight: 500; font-size: 0.95rem; transition: all 0.2s; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-outline { background: white; border: 1px solid var(--border); color: var(--text-main); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+        .btn-sm { padding: var(--space-2) var(--space-4); font-size: 0.85rem; }
+        .btn-block { width: 100%; }
+        .avatar { width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+        .dashboard { display: flex; min-height: 100vh; }
+        .sidebar { width: var(--sidebar-width); background: var(--white); border-left: 1px solid var(--border); position: fixed; right: 0; top: 0; bottom: 0; z-index: 100; display: flex; flex-direction: column; }
+        .sidebar-header { height: var(--header-height); display: flex; align-items: center; padding: 0 var(--space-6); border-bottom: 1px solid var(--border); }
+        .logo { font-size: 1.5rem; font-weight: 900; color: var(--primary); }
+        .sidebar-nav { flex: 1; padding: var(--space-4) 0; overflow-y: auto; }
+        .nav-item { display: flex; align-items: center; padding: var(--space-3) var(--space-6); color: var(--text-muted); font-weight: 500; transition: all 0.2s; border-right: 3px solid transparent; }
+        .nav-item:hover { background: #F9FAFB; color: var(--text-main); }
+        .nav-item.active { background: var(--primary-light); color: var(--primary); border-right-color: var(--primary); }
+        .nav-icon { margin-left: var(--space-3); width: 20px; text-align: center; font-size: 1.1rem; }
+        .nav-badge { margin-right: auto; background: var(--error); color: white; font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; }
+        .main-content { margin-right: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; }
+        .top-bar { height: var(--header-height); background: var(--white); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-6); position: sticky; top: 0; z-index: 50; }
+        .content { padding: var(--space-6); flex: 1; max-width: 1200px; margin: 0 auto; width: 100%; }
+        .mobile-toggle { display: none; font-size: 1.5rem; color: var(--text-main); }
+        
+        /* Support Page Specific */
+        .support-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); margin-bottom: var(--space-8); }
+        .support-option { text-align: center; padding: var(--space-8) var(--space-4); cursor: pointer; transition: all 0.2s; }
+        .support-option:hover { transform: translateY(-4px); box-shadow: 0 8px 16px rgba(0,0,0,0.1); }
+        .support-option-icon { width: 80px; height: 80px; margin: 0 auto var(--space-4); background: var(--primary-light); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+        .support-option-title { font-weight: 700; font-size: 1.1rem; margin-bottom: var(--space-2); }
+        .support-option-desc { font-size: 0.875rem; color: var(--text-muted); }
+        
+        .tabs { display: flex; gap: var(--space-2); border-bottom: 1px solid var(--border); margin-bottom: var(--space-6); }
+        .tab { padding: var(--space-3) var(--space-6); font-weight: 500; color: var(--text-muted); border-bottom: 2px solid transparent; cursor: pointer; }
+        .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+        
+        .ticket-list { display: flex; flex-direction: column; gap: var(--space-4); }
+        .ticket-card { display: flex; gap: var(--space-4); padding: var(--space-4); border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--white); transition: all 0.2s; }
+        .ticket-card:hover { box-shadow: var(--shadow); }
+        .ticket-status { width: 4px; border-radius: var(--radius); }
+        .ticket-status.open { background: var(--success); }
+        .ticket-status.pending { background: var(--warning); }
+        .ticket-status.closed { background: var(--text-muted); }
+        .ticket-content { flex: 1; }
+        .ticket-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2); }
+        .ticket-title { font-weight: 600; font-size: 1rem; }
+        .ticket-id { font-size: 0.75rem; color: var(--text-muted); font-family: monospace; }
+        .ticket-message { font-size: 0.875rem; color: var(--text-muted); margin-bottom: var(--space-2); line-height: 1.5; }
+        .ticket-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--text-muted); }
+        
+        .faq-section { margin-bottom: var(--space-8); }
+        .faq-item { border: 1px solid var(--border); border-radius: var(--radius-lg); margin-bottom: var(--space-2); overflow: hidden; }
+        .faq-question { padding: var(--space-4); background: var(--white); cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+        .faq-question::after { content: '+'; font-size: 1.5rem; color: var(--primary); transition: transform 0.2s; }
+        .faq-item.active .faq-question::after { transform: rotate(45deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding: 0 var(--space-4); background: #F9FAFB; }
+        .faq-item.active .faq-answer { max-height: 300px; padding: var(--space-4); }
+        
+        .contact-info { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); margin-bottom: var(--space-8); }
+        .contact-card { text-align: center; padding: var(--space-6); }
+        .contact-icon { font-size: 2rem; margin-bottom: var(--space-3); }
+        .contact-title { font-weight: 600; margin-bottom: var(--space-2); }
+        .contact-value { color: var(--primary); font-weight: 700; }
+        
+        .form-group { margin-bottom: var(--space-4); }
+        .form-label { display: block; margin-bottom: var(--space-2); font-weight: 500; font-size: 0.9rem; }
+        .form-input, .form-select, .form-textarea { width: 100%; padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius); font-family: inherit; font-size: 0.95rem; transition: border-color 0.2s; }
+        .form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+        .form-textarea { min-height: 150px; resize: vertical; }
+        
+        .chat-widget { position: fixed; bottom: var(--space-6); left: var(--space-6); width: 350px; background: var(--white); border-radius: var(--radius-lg); box-shadow: 0 8px 32px rgba(0,0,0,0.15); border: 1px solid var(--border); z-index: 1000; display: none; }
+        .chat-widget.active { display: block; }
+        .chat-header { padding: var(--space-4); background: var(--primary); color: white; border-radius: var(--radius-lg) var(--radius-lg) 0 0; display: flex; justify-content: space-between; align-items: center; }
+        .chat-body { height: 300px; overflow-y: auto; padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); }
+        .chat-message { padding: var(--space-3); border-radius: var(--radius); max-width: 80%; }
+        .chat-message.user { background: var(--primary-light); color: var(--primary-hover); align-self: flex-start; }
+        .chat-message.support { background: #F3F4F6; color: var(--text-main); align-self: flex-end; }
+        .chat-footer { padding: var(--space-4); border-top: 1px solid var(--border); display: flex; gap: var(--space-2); }
+        .chat-input { flex: 1; padding: var(--space-2) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius); font-family: inherit; font-size: 0.875rem; }
+        .chat-toggle { position: fixed; bottom: var(--space-6); left: var(--space-6); width: 60px; height: 60px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 4px 16px rgba(26, 188, 156, 0.4); cursor: pointer; z-index: 999; transition: all 0.2s; }
+        .chat-toggle:hover { transform: scale(1.1); }
+        
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; display: none; align-items: center; justify-content: center; padding: var(--space-4); }
+        .modal-overlay.active { display: flex; }
+        .modal-container { background: var(--white); border-radius: var(--radius-lg); max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; }
+        .modal-header { padding: var(--space-6); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .modal-body { padding: var(--space-6); }
+        .modal-footer { padding: var(--space-6); border-top: 1px solid var(--border); display: flex; gap: var(--space-4); justify-content: flex-end; }
+        
+        .alert-box { padding: var(--space-4); border-radius: var(--radius); margin-bottom: var(--space-4); }
+        .alert-info { background: var(--info-light); color: #1E40AF; border: 1px solid var(--info); }
+        .alert-success { background: var(--success-light); color: #065F46; border: 1px solid var(--success); }
+        
+        @media (max-width: 1024px) {
+            .sidebar { transform: translateX(100%); }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-right: 0; width: 100%; }
+            .mobile-toggle { display: block; }
+            .support-options, .contact-info { grid-template-columns: 1fr; }
+            .chat-widget { width: calc(100% - var(--space-8)); left: var(--space-4); right: var(--space-4); }
+        }
+        @media (min-width: 768px) { .hidden-mobile { display: block !important; } }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header"><div class="logo">تن‌سالم</div></div>
+            <nav class="sidebar-nav">
+                <a href="employee-dashboard.html" class="nav-item"><span class="nav-icon">🏠</span> داشبورد</a>
+                <a href="employee-services.html" class="nav-item"><span class="nav-icon">🎯</span> خدمات</a>
+                <a href="employee-reservations.html" class="nav-item"><span class="nav-icon">📅</span> رزروهای من<span class="nav-badge">2</span></a>
+                <a href="employee-wallet.html" class="nav-item"><span class="nav-icon">💳</span> کیف پول</a>
+                <a href="employee-history.html" class="nav-item"><span class="nav-icon">📜</span> سوابق</a>
+                <a href="employee-notifications.html" class="nav-item"><span class="nav-icon">🔔</span> اعلان‌ها<span class="nav-badge">5</span></a>
+                <a href="employee-support.html" class="nav-item active"><span class="nav-icon">🎧</span> پشتیبانی</a>
+            </nav>
+            <div style="padding: var(--space-4); border-top: 1px solid var(--border);">
+                <a href="index.html" class="nav-item" style="color: var(--error);"><span class="nav-icon">🚪</span> خروج</a>
+            </div>
+        </aside>
+        <div class="main-content">
+            <header class="top-bar">
+                <div class="flex items-center gap-4">
+                    <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+                    <h1 style="font-size: 1.25rem; font-weight: 700; margin: 0;">پشتیبانی</h1>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="btn-icon" style="position: relative; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">🔔<span style="position: absolute; top: 8px; left: 8px; width: 8px; height: 8px; background: var(--error); border-radius: 50%; border: 2px solid white;"></span></button>
+                    <div class="flex items-center gap-2">
+                        <div class="hidden-mobile" style="text-align: left; display: none;"><div style="font-weight: 600; font-size: 0.9rem;">علی رضایی</div><div style="font-size: 0.75rem; color: var(--text-muted);">کد پرسنلی: 12345</div></div>
+                        <div class="avatar">ع</div>
+                    </div>
+                </div>
+            </header>
+            <main class="content">
+                <section class="support-options">
+                    <div class="card support-option" onclick="openNewTicketModal()">
+                        <div class="support-option-icon">📝</div>
+                        <div class="support-option-title">ثبت تیکت جدید</div>
+                        <div class="support-option-desc">درخواست یا مشکل خود را ثبت کنید</div>
+                    </div>
+                    <div class="card support-option" onclick="toggleChat()">
+                        <div class="support-option-icon">💬</div>
+                        <div class="support-option-title">چت آنلاین</div>
+                        <div class="support-option-desc">پاسخ فوری از پشتیبانی</div>
+                    </div>
+                    <div class="card support-option" onclick="scrollToFaq()">
+                        <div class="support-option-icon">❓</div>
+                        <div class="support-option-title">سوالات متداول</div>
+                        <div class="support-option-desc">پاسخ سوالات رایج</div>
+                    </div>
+                </section>
+
+                <section class="contact-info">
+                    <div class="card contact-card">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-title">تلفن پشتیبانی</div>
+                        <div class="contact-value">021-88888888</div>
+                        <div class="text-sm text-muted">شنبه تا چهارشنبه 9-17</div>
+                    </div>
+                    <div class="card contact-card">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-title">ایمیل</div>
+                        <div class="contact-value">support@tansalem.ir</div>
+                        <div class="text-sm text-muted">پاسخ در 24 ساعت</div>
+                    </div>
+                    <div class="card contact-card">
+                        <div class="contact-icon">🕐</div>
+                        <div class="contact-title">ساعات پاسخگویی</div>
+                        <div class="contact-value">8 صبح تا 8 شب</div>
+                        <div class="text-sm text-muted">پنجشنبه‌ها تا 2 ظهر</div>
+                    </div>
+                </section>
+
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab('tickets')">تیکت‌های من</div>
+                    <div class="tab" onclick="switchTab('faq')">سوالات متداول</div>
+                    <div class="tab" onclick="switchTab('guide')">راهنما</div>
+                </div>
+
+                <section id="ticketsTab">
+                    <div class="flex justify-between items-center" style="margin-bottom: var(--space-6);">
+                        <h2 class="font-bold" style="font-size: 1.25rem;">تیکت‌های شما</h2>
+                        <button class="btn btn-primary btn-sm" onclick="openNewTicketModal()">+ تیکت جدید</button>
+                    </div>
+                    <div class="ticket-list">
+                        <div class="ticket-card">
+                            <div class="ticket-status open"></div>
+                            <div class="ticket-content">
+                                <div class="ticket-header">
+                                    <span class="ticket-title">مشکل در رزرو استخر</span>
+                                    <span class="ticket-id">#TKT-1403-001</span>
+                                </div>
+                                <div class="ticket-message">سلام، هنگام رزرو استخر المپیک با خطا مواجه شدم. مبلغ کسر شد اما رزرو انجام نشد.</div>
+                                <div class="ticket-meta">
+                                    <span>📅 1403/09/10</span>
+                                    <span class="badge badge-success">در حال بررسی</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <button class="btn btn-outline btn-sm" onclick="viewTicket('TKT-1403-001')">مشاهده</button>
+                            </div>
+                        </div>
+                        <div class="ticket-card">
+                            <div class="ticket-status pending"></div>
+                            <div class="ticket-content">
+                                <div class="ticket-header">
+                                    <span class="ticket-title">درخواست تسویه معوق</span>
+                                    <span class="ticket-id">#TKT-1403-002</span>
+                                </div>
+                                <div class="ticket-message">درخواست تسویه من از تاریخ 1403/08/30 هنوز پردازش نشده است.</div>
+                                <div class="ticket-meta">
+                                    <span>📅 1403/09/05</span>
+                                    <span class="badge badge-warning">در انتظار HR</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <button class="btn btn-outline btn-sm" onclick="viewTicket('TKT-1403-002')">مشاهده</button>
+                            </div>
+                        </div>
+                        <div class="ticket-card">
+                            <div class="ticket-status closed"></div>
+                            <div class="ticket-content">
+                                <div class="ticket-header">
+                                    <span class="ticket-title">سوال درباره اعتبار</span>
+                                    <span class="ticket-id">#TKT-1403-003</span>
+                                </div>
+                                <div class="ticket-message">آیا اعتبار باقی‌مانده به ماه بعد منتقل می‌شود؟</div>
+                                <div class="ticket-meta">
+                                    <span>📅 1403/08/20</span>
+                                    <span class="badge badge-neutral">بسته شده</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <button class="btn btn-outline btn-sm" onclick="viewTicket('TKT-1403-003')">مشاهده</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="faqTab" class="hidden faq-section">
+                    <h2 class="font-bold" style="font-size: 1.25rem; margin-bottom: var(--space-6);">سوالات متداول</h2>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">چگونه می‌توانم رزرو خود را لغو کنم؟</div>
+                        <div class="faq-answer">برای لغو رزرو به بخش "رزروهای من" مراجعه کرده و روی دکمه "لغو رزرو" کلیک کنید. لغو تا 24 ساعت قبل از زمان استفاده رایگان است.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">اعتبار من چه زمانی منقضی می‌شود؟</div>
+                        <div class="faq-answer">اعتبار سازمانی تا پایان دوره مالی (اسفند ماه) معتبر است. اعتبار شخصی بدون انقضا باقی می‌ماند.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">چگونه می‌توانم از سهم شخصی برداشت کنم؟</div>
+                        <div class="faq-answer">به بخش "کیف پول" مراجعه کرده و روی "درخواست تسویه" کلیک کنید. درخواست شما پس از تأیید HR پردازش می‌شود.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">No-Show چیست و چه جریمه‌ای دارد؟</div>
+                        <div class="faq-answer">اگر رزرو کنید اما مراجعه نکنید، 70% مبلغ به عنوان جریمه کسر شده و 30% به کیف پول شما بازگردانده می‌شود.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">چگونه می‌توانم اعتراض ثبت کنم؟</div>
+                        <div class="faq-answer">تا 7 روز پس از استفاده می‌توانید از بخش "رزروهای من" یا "سوابق" روی دکمه "ثبت اعتراض" کلیک کنید.</div>
+                    </div>
+                </section>
+
+                <section id="guideTab" class="hidden">
+                    <h2 class="font-bold" style="font-size: 1.25rem; margin-bottom: var(--space-6);">راهنمای استفاده از پلتفرم</h2>
+                    <div class="grid grid-cols-2" style="gap: var(--space-6);">
+                        <div class="card">
+                            <h3 class="font-bold" style="margin-bottom: var(--space-4);">🎯 نحوه رزرو خدمات</h3>
+                            <ol class="text-sm text-muted" style="line-height: 2; margin-right: var(--space-4);">
+                                <li>به بخش خدمات مراجعه کنید</li>
+                                <li>خدمت مورد نظر را انتخاب کنید</li>
+                                <li>زمان و تاریخ را مشخص کنید</li>
+                                <li>رزرو را تأیید و کد دریافت کنید</li>
+                                <li>کد را به مرکز ارائه دهید</li>
+                            </ol>
+                        </div>
+                        <div class="card">
+                            <h3 class="font-bold" style="margin-bottom: var(--space-4);">💳 مدیریت کیف پول</h3>
+                            <ol class="text-sm text-muted" style="line-height: 2; margin-right: var(--space-4);">
+                                <li>موجودی را در داشبورد مشاهده کنید</li>
+                                <li>تاریخچه تراکنش‌ها را بررسی کنید</li>
+                                <li>درخواست تسویه سهم شخصی ثبت کنید</li>
+                                <li>انقضای اعتبار را دنبال کنید</li>
+                            </ol>
+                        </div>
+                        <div class="card">
+                            <h3 class="font-bold" style="margin-bottom: var(--space-4);">📅 مدیریت رزروها</h3>
+                            <ol class="text-sm text-muted" style="line-height: 2; margin-right: var(--space-4);">
+                                <li>رزروهای فعال را مشاهده کنید</li>
+                                <li>کد استفاده را کپی یا نمایش دهید</li>
+                                <li>در صورت نیاز لغو کنید</li>
+                                <li>سابقه استفاده را ببینید</li>
+                            </ol>
+                        </div>
+                        <div class="card">
+                            <h3 class="font-bold" style="margin-bottom: var(--space-4);">🎧 دریافت پشتیبانی</h3>
+                            <ol class="text-sm text-muted" style="line-height: 2; margin-right: var(--space-4);">
+                                <li>ابتدا سوالات متداول را بررسی کنید</li>
+                                <li>در صورت نیاز تیکت ثبت کنید</li>
+                                <li>از چت آنلاین استفاده کنید</li>
+                                <li>با تلفن تماس بگیرید</li>
+                            </ol>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Chat Widget -->
+    <div class="chat-toggle" onclick="toggleChat()">💬</div>
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-header">
+            <span>پشتیبانی آنلاین</span>
+            <button onclick="toggleChat()" style="background: none; border: none; color: white; font-size: 1.25rem; cursor: pointer;">✕</button>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="chat-message support">سلام! چطور می‌توانم کمک کنم؟</div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" class="chat-input" id="chatInput" placeholder="پیام خود را بنویسید..." onkeypress="if(event.key==='Enter')sendMessage()">
+            <button class="btn btn-primary btn-sm" onclick="sendMessage()">ارسال</button>
+        </div>
+    </div>
+
+    <!-- New Ticket Modal -->
+    <div class="modal-overlay" id="ticketModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="font-bold" style="font-size: 1.25rem;">ثبت تیکت جدید</h3>
+                <div class="btn-icon" onclick="closeTicketModal()" style="width: 32px; height: 32px;">✕</div>
+            </div>
+            <div class="modal-body">
+                <div class="alert-box alert-info">
+                    <div class="text-sm">پاسخ تیکت‌ها معمولاً در 24 ساعت کاری ارسال می‌شود.</div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">موضوع</label>
+                    <input type="text" class="form-input" placeholder="مثال: مشکل در رزرو">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">دسته‌بندی</label>
+                    <select class="form-select">
+                        <option>مشکل فنی</option>
+                        <option>رزرو و لغو</option>
+                        <option>کیف پول و تسویه</option>
+                        <option>اعتراض به خدمات</option>
+                        <option>سایر</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">پیام</label>
+                    <textarea class="form-textarea" placeholder="توضیحات کامل مشکل خود را بنویسید..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">پیوست (اختیاری)</label>
+                    <input type="file" class="form-input">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeTicketModal()">انصراف</button>
+                <button class="btn btn-primary" onclick="submitTicket()">ثبت تیکت</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+        document.addEventListener('click', function(e) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-toggle');
+            if (window.innerWidth <= 1024) {
+                if (!sidebar.contains(e.target) && !toggle.contains(e.target)) { sidebar.classList.remove('open'); }
+            }
+        });
+        const navItems = document.querySelectorAll('.nav-item');
+        const currentPath = window.location.pathname.split('/').pop();
+        navItems.forEach(item => {
+            const href = item.getAttribute('href');
+            if (href === currentPath) { navItems.forEach(i => i.classList.remove('active')); item.classList.add('active'); }
+        });
+        function switchTab(tabName) {
+            document.getElementById('ticketsTab').classList.add('hidden');
+            document.getElementById('faqTab').classList.add('hidden');
+            document.getElementById('guideTab').classList.add('hidden');
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabName + 'Tab').classList.remove('hidden');
+            event.currentTarget.classList.add('active');
+        }
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            item.classList.toggle('active');
+        }
+        function scrollToFaq() {
+            switchTab('faq');
+            document.getElementById('faqTab').scrollIntoView({ behavior: 'smooth' });
+        }
+        function toggleChat() {
+            document.getElementById('chatWidget').classList.toggle('active');
+        }
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (message) {
+                const chatBody = document.getElementById('chatBody');
+                chatBody.innerHTML += '<div class="chat-message user">' + message + '</div>';
+                input.value = '';
+                setTimeout(() => {
+                    chatBody.innerHTML += '<div class="chat-message support">پیام شما دریافت شد. همکاران ما به زودی پاسخ می‌دهند.</div>';
+                    chatBody.scrollTop = chatBody.scrollHeight;
+                }, 1000);
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }
+        }
+        function openNewTicketModal() {
+            document.getElementById('ticketModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeTicketModal() {
+            document.getElementById('ticketModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        function submitTicket() {
+            alert('تیکت شما با موفقیت ثبت شد.\nکد پیگیری: TKT-1403-004\n\nپاسخ در 24 ساعت ارسال می‌شود.');
+            closeTicketModal();
+        }
+        function viewTicket(ticketId) {
+            alert('مشاهده جزئیات تیکت: ' + ticketId);
+        }
+        document.getElementById('ticketModal').addEventListener('click', function(e) {
+            if (e.target === this) { closeTicketModal(); }
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') { closeTicketModal(); }
+        });
+    </script>
+    <style>@media(min-width: 768px) { .hidden-mobile { display: block !important; } }</style>
+</body>
+</html>

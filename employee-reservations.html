@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رزروهای من | تن‌سالم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================
+           DESIGN TOKENS
+           ========================================= */
+        :root {
+            --primary: #1ABC9C;
+            --primary-hover: #16A085;
+            --primary-light: rgba(26, 188, 156, 0.1);
+            --dark: #0F1115;
+            --bg-page: #F7F9FB;
+            --white: #FFFFFF;
+            --text-main: #1F2937;
+            --text-muted: #6B7280;
+            --border: #E5E7EB;
+            --success: #22C55E;
+            --success-light: #D1FAE5;
+            --warning: #F59E0B;
+            --warning-light: #FEF3C7;
+            --error: #EF4444;
+            --error-light: #FEE2E2;
+            --info: #3B82F6;
+            --info-light: #DBEAFE;
+            
+            --space-1: 4px; --space-2: 8px; --space-3: 12px;
+            --space-4: 16px; --space-6: 24px; --space-8: 32px;
+            
+            --header-height: 72px;
+            --sidebar-width: 260px;
+            --radius: 8px;
+            --radius-lg: 12px;
+            --shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Vazirmatn', sans-serif; background: var(--bg-page); color: var(--text-main); line-height: 1.6; direction: rtl; text-align: right; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        button { font-family: inherit; border: none; cursor: pointer; }
+        
+        /* Utilities */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-4); }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .gap-2 { gap: var(--space-2); }
+        .gap-4 { gap: var(--space-4); }
+        .text-primary { color: var(--primary); }
+        .text-muted { color: var(--text-muted); }
+        .text-sm { font-size: 0.875rem; }
+        .text-lg { font-size: 1.125rem; }
+        .font-bold { font-weight: 700; }
+        .w-full { width: 100%; }
+        .hidden { display: none; }
+        .grid { display: grid; }
+        .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+        /* Components */
+        .card { background: var(--white); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow); border: 1px solid var(--border); }
+        .badge { padding: 4px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: 600; display: inline-block; }
+        .badge-success { background: var(--success-light); color: #065F46; }
+        .badge-warning { background: var(--warning-light); color: #92400E; }
+        .badge-error { background: var(--error-light); color: #991B1B; }
+        .badge-info { background: var(--info-light); color: #1E40AF; }
+        .badge-neutral { background: #F3F4F6; color: #374151; }
+        
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: var(--space-3) var(--space-6); border-radius: var(--radius); font-weight: 500; font-size: 0.95rem; transition: all 0.2s; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-outline { background: white; border: 1px solid var(--border); color: var(--text-main); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+        .btn-danger { background: var(--error); color: white; }
+        .btn-danger:hover { background: #DC2626; }
+        .btn-sm { padding: var(--space-2) var(--space-4); font-size: 0.85rem; }
+        .btn-block { width: 100%; }
+        .btn-icon { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .btn-icon:hover { background: #F3F4F6; }
+
+        .avatar { width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+
+        /* Layout */
+        .dashboard { display: flex; min-height: 100vh; }
+        .sidebar { width: var(--sidebar-width); background: var(--white); border-left: 1px solid var(--border); position: fixed; right: 0; top: 0; bottom: 0; z-index: 100; display: flex; flex-direction: column; }
+        .sidebar-header { height: var(--header-height); display: flex; align-items: center; padding: 0 var(--space-6); border-bottom: 1px solid var(--border); }
+        .logo { font-size: 1.5rem; font-weight: 900; color: var(--primary); }
+        .sidebar-nav { flex: 1; padding: var(--space-4) 0; overflow-y: auto; }
+        .nav-item { display: flex; align-items: center; padding: var(--space-3) var(--space-6); color: var(--text-muted); font-weight: 500; transition: all 0.2s; border-right: 3px solid transparent; }
+        .nav-item:hover { background: #F9FAFB; color: var(--text-main); }
+        .nav-item.active { background: var(--primary-light); color: var(--primary); border-right-color: var(--primary); }
+        .nav-icon { margin-left: var(--space-3); width: 20px; text-align: center; font-size: 1.1rem; }
+        .nav-badge { margin-right: auto; background: var(--error); color: white; font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; }
+        
+        .main-content { margin-right: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; }
+        .top-bar { height: var(--header-height); background: var(--white); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-6); position: sticky; top: 0; z-index: 50; }
+        .content { padding: var(--space-6); flex: 1; max-width: 1200px; margin: 0 auto; width: 100%; }
+
+        /* Reservations Page Specific */
+        .tabs {
+            display: flex;
+            gap: var(--space-2);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: var(--space-6);
+            overflow-x: auto;
+        }
+        .tab {
+            padding: var(--space-3) var(--space-6);
+            font-weight: 500;
+            color: var(--text-muted);
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+        .tab:hover {
+            color: var(--text-main);
+        }
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        .tab-count {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            margin-right: var(--space-2);
+        }
+
+        .reservation-card {
+            border-right: 4px solid var(--primary);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .reservation-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .reservation-card.used {
+            border-right-color: var(--success);
+        }
+        .reservation-card.cancelled {
+            border-right-color: var(--error);
+        }
+        .reservation-card.noshow {
+            border-right-color: var(--warning);
+        }
+
+        .reservation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--space-4);
+        }
+        .reservation-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        .reservation-icon.used {
+            background: var(--success-light);
+            color: var(--success);
+        }
+        .reservation-icon.cancelled {
+            background: var(--error-light);
+            color: var(--error);
+        }
+        .reservation-icon.noshow {
+            background: var(--warning-light);
+            color: var(--warning);
+        }
+
+        .reservation-info {
+            flex: 1;
+            margin-right: var(--space-4);
+        }
+        .reservation-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: var(--space-1);
+        }
+        .reservation-center {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-bottom: var(--space-2);
+        }
+        .reservation-meta {
+            display: flex;
+            gap: var(--space-4);
+            flex-wrap: wrap;
+        }
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .reservation-actions {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+            min-width: 140px;
+        }
+
+        .qr-section {
+            background: #F9FAFB;
+            padding: var(--space-4);
+            border-radius: var(--radius);
+            text-align: center;
+            margin-top: var(--space-4);
+        }
+        .qr-code {
+            width: 150px;
+            height: 150px;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            margin: var(--space-3) auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        .qr-code-text {
+            font-family: monospace;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: 2px;
+        }
+        .qr-hint {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .timeline {
+            position: relative;
+            padding-right: var(--space-6);
+            margin-top: var(--space-4);
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            right: var(--space-2);
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+        .timeline-item {
+            position: relative;
+            padding-bottom: var(--space-4);
+        }
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+        .timeline-dot {
+            position: absolute;
+            right: calc(-1 * var(--space-6));
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--border);
+            border: 2px solid white;
+        }
+        .timeline-item.active .timeline-dot {
+            background: var(--primary);
+        }
+        .timeline-item.completed .timeline-dot {
+            background: var(--success);
+        }
+        .timeline-content {
+            font-size: 0.875rem;
+        }
+        .timeline-time {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: var(--space-16) var(--space-4);
+        }
+        .empty-icon {
+            font-size: 5rem;
+            margin-bottom: var(--space-4);
+            opacity: 0.5;
+        }
+        .empty-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: var(--space-2);
+        }
+        .empty-text {
+            color: var(--text-muted);
+            margin-bottom: var(--space-6);
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .filter-select {
+            padding: var(--space-3) var(--space-4);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 0.9rem;
+            background: white;
+        }
+
+        .mobile-toggle { display: none; font-size: 1.5rem; color: var(--text-main); }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-4);
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-container {
+            background: white;
+            border-radius: var(--radius-lg);
+            max-width: 500px;
+            width: 100%;
+        }
+        .modal-header {
+            padding: var(--space-6);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-body {
+            padding: var(--space-6);
+        }
+        .modal-footer {
+            padding: var(--space-6);
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: var(--space-4);
+            justify-content: flex-end;
+        }
+
+        .alert-box {
+            padding: var(--space-4);
+            border-radius: var(--radius);
+            margin-bottom: var(--space-4);
+        }
+        .alert-warning {
+            background: var(--warning-light);
+            color: #92400E;
+            border: 1px solid var(--warning);
+        }
+        .alert-info {
+            background: var(--info-light);
+            color: #1E40AF;
+            border: 1px solid var(--info);
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar { transform: translateX(100%); }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-right: 0; width: 100%; }
+            .mobile-toggle { display: block; }
+            .grid-cols-2 { grid-template-columns: 1fr; }
+            .reservation-header {
+                flex-direction: column;
+            }
+            .reservation-info {
+                margin-right: 0;
+                margin-bottom: var(--space-4);
+            }
+            .reservation-actions {
+                width: 100%;
+                flex-direction: row;
+            }
+        }
+
+        @media (min-width: 768px) { .hidden-mobile { display: block !important; } }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">تن‌سالم</div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="employee-dashboard.html" class="nav-item">
+                    <span class="nav-icon">🏠</span> داشبورد
+                </a>
+                <a href="employee-services.html" class="nav-item">
+                    <span class="nav-icon">🎯</span> خدمات
+                </a>
+                <a href="employee-reservations.html" class="nav-item active">
+                    <span class="nav-icon">📅</span> رزروهای من
+                    <span class="nav-badge">2</span>
+                </a>
+                <a href="employee-wallet.html" class="nav-item">
+                    <span class="nav-icon">💳</span> کیف پول
+                </a>
+                <a href="employee-history.html" class="nav-item">
+                    <span class="nav-icon">📜</span> سوابق
+                </a>
+                <a href="employee-notifications.html" class="nav-item">
+                    <span class="nav-icon">🔔</span> اعلان‌ها
+                    <span class="nav-badge">5</span>
+                </a>
+                <a href="employee-support.html" class="nav-item">
+                    <span class="nav-icon">🎧</span> پشتیبانی
+                </a>
+            </nav>
+            <div style="padding: var(--space-4); border-top: 1px solid var(--border);">
+                <a href="index.html" class="nav-item" style="color: var(--error);">
+                    <span class="nav-icon">🚪</span> خروج
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="flex items-center gap-4">
+                    <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+                    <h1 style="font-size: 1.25rem; font-weight: 700; margin: 0;">رزروهای من</h1>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="btn-icon" style="position: relative;">
+                        🔔
+                        <span style="position: absolute; top: 8px; left: 8px; width: 8px; height: 8px; background: var(--error); border-radius: 50%; border: 2px solid white;"></span>
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <div class="hidden-mobile" style="text-align: left; display: none;">
+                            <div style="font-weight: 600; font-size: 0.9rem;">علی رضایی</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">کد پرسنلی: 12345</div>
+                        </div>
+                        <div class="avatar">ع</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <main class="content">
+                
+                <!-- Tabs -->
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab('active')">
+                        فعال
+                        <span class="tab-count">2</span>
+                    </div>
+                    <div class="tab" onclick="switchTab('used')">
+                        استفاده شده
+                        <span class="tab-count">12</span>
+                    </div>
+                    <div class="tab" onclick="switchTab('cancelled')">
+                        لغو شده
+                        <span class="tab-count">3</span>
+                    </div>
+                    <div class="tab" onclick="switchTab('noshow')">
+                        عدم مراجعه
+                        <span class="tab-count">1</span>
+                    </div>
+                </div>
+
+                <!-- Filter Bar -->
+                <div class="filter-bar">
+                    <select class="filter-select">
+                        <option>همه خدمات</option>
+                        <option>استخر و سونا</option>
+                        <option>باشگاه ورزشی</option>
+                        <option>دندانپزشکی</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>همه مراکز</option>
+                        <option>مرکز ورزشی المپیک</option>
+                        <option>باشگاه پاور</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>مرتب‌سازی بر اساس تاریخ</option>
+                        <option>جدیدترین</option>
+                        <option>قدیمی‌ترین</option>
+                    </select>
+                </div>
+
+                <!-- Active Reservations -->
+                <div id="activeTab" class="grid grid-cols-2" style="gap: var(--space-6);">
+                    
+                    <!-- Reservation Card 1 - Active -->
+                    <div class="card reservation-card">
+                        <div class="reservation-header">
+                            <div class="reservation-icon">🏊</div>
+                            <div class="reservation-info">
+                                <h3 class="reservation-title">استخر و سونا المپیک</h3>
+                                <div class="reservation-center">📍 مرکز ورزشی المپیک</div>
+                                <div class="reservation-meta">
+                                    <div class="meta-item">📅 1403/09/15</div>
+                                    <div class="meta-item">🕐 16:00 - 18:00</div>
+                                    <div class="meta-item">💰 150,000 تومان</div>
+                                </div>
+                            </div>
+                            <div class="reservation-actions">
+                                <span class="badge badge-success">تأیید شده</span>
+                            </div>
+                        </div>
+                        
+                        <div class="qr-section">
+                            <div class="qr-hint" style="margin-bottom: var(--space-2);">کد استفاده را به مرکز نشان دهید</div>
+                            <div class="qr-code">
+                                <span class="qr-code-text">A7X9K2</span>
+                            </div>
+                            <div class="flex gap-2" style="justify-content: center;">
+                                <button class="btn btn-primary btn-sm" onclick="copyCode('A7X9K2')">📋 کپی کد</button>
+                                <button class="btn btn-outline btn-sm">📱 نمایش QR</button>
+                            </div>
+                        </div>
+
+                        <div class="timeline" style="margin-top: var(--space-4);">
+                            <div class="timeline-item completed">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">رزرو ثبت شد</div>
+                                <div class="timeline-time">1403/09/10 - 14:30</div>
+                            </div>
+                            <div class="timeline-item completed">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">تأیید توسط مرکز</div>
+                                <div class="timeline-time">1403/09/10 - 15:00</div>
+                            </div>
+                            <div class="timeline-item active">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">آماده استفاده</div>
+                                <div class="timeline-time">1403/09/15 - 16:00</div>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2" style="margin-top: var(--space-4);">
+                            <button class="btn btn-outline btn-sm w-full" onclick="openCancelModal('R001')">❌ لغو رزرو</button>
+                            <button class="btn btn-primary btn-sm w-full" onclick="openCancelModal('R001')">🎫 ثبت اعتراض</button>
+                        </div>
+
+                        <div class="alert-box alert-info" style="margin-top: var(--space-4);">
+                            <div class="text-sm">
+                                <strong>⏰ مهلت لغو:</strong> تا 1403/09/14 ساعت 16:00
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reservation Card 2 - Pending -->
+                    <div class="card reservation-card">
+                        <div class="reservation-header">
+                            <div class="reservation-icon">🏋️</div>
+                            <div class="reservation-info">
+                                <h3 class="reservation-title">عضویت باشگاه پاور</h3>
+                                <div class="reservation-center">📍 باشگاه پاور فیتنس</div>
+                                <div class="reservation-meta">
+                                    <div class="meta-item">📅 1403/09/18</div>
+                                    <div class="meta-item">🕐 شروع از تاریخ رزرو</div>
+                                    <div class="meta-item">💰 450,000 تومان</div>
+                                </div>
+                            </div>
+                            <div class="reservation-actions">
+                                <span class="badge badge-warning">در انتظار تأیید</span>
+                            </div>
+                        </div>
+                        
+                        <div class="alert-box alert-warning">
+                            <div class="text-sm">
+                                <strong>⏳ وضعیت:</strong> رزرو شما در حال بررسی توسط مرکز است
+                            </div>
+                            <div class="text-sm" style="margin-top: var(--space-2);">
+                                معمولاً تا 24 ساعت آینده تأیید می‌شود
+                            </div>
+                        </div>
+
+                        <div class="timeline">
+                            <div class="timeline-item completed">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">رزرو ثبت شد</div>
+                                <div class="timeline-time">1403/09/12 - 10:00</div>
+                            </div>
+                            <div class="timeline-item active">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">در انتظار تأیید مرکز</div>
+                                <div class="timeline-time">در حال پردازش</div>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2" style="margin-top: var(--space-4);">
+                            <button class="btn btn-outline btn-sm w-full" onclick="openCancelModal('R002')">❌ لغو رزرو</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Used Reservations (Hidden by default) -->
+                <div id="usedTab" class="hidden">
+                    <div class="grid grid-cols-2" style="gap: var(--space-6);">
+                        
+                        <!-- Reservation Card - Used -->
+                        <div class="card reservation-card used">
+                            <div class="reservation-header">
+                                <div class="reservation-icon used">✅</div>
+                                <div class="reservation-info">
+                                    <h3 class="reservation-title">چکاپ دندانپزشکی</h3>
+                                    <div class="reservation-center">📍 کلینیک سلامت دندان</div>
+                                    <div class="reservation-meta">
+                                        <div class="meta-item">📅 1403/08/20</div>
+                                        <div class="meta-item">🕐 10:00 - 11:00</div>
+                                        <div class="meta-item">💰 رایگان</div>
+                                    </div>
+                                </div>
+                                <div class="reservation-actions">
+                                    <span class="badge badge-success">استفاده شده</span>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline">
+                                <div class="timeline-item completed">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">رزرو ثبت شد</div>
+                                    <div class="timeline-time">1403/08/15</div>
+                                </div>
+                                <div class="timeline-item completed">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">مراجعه به مرکز</div>
+                                    <div class="timeline-time">1403/08/20 - 10:00</div>
+                                </div>
+                                <div class="timeline-item completed">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">ثبت توسط مرکز</div>
+                                    <div class="timeline-time">1403/08/20 - 11:00</div>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-2" style="margin-top: var(--space-4);">
+                                <button class="btn btn-outline btn-sm w-full">📄 دریافت فاکتور</button>
+                                <button class="btn btn-primary btn-sm w-full">⭐ ثبت امتیاز</button>
+                            </div>
+                        </div>
+
+                        <!-- Reservation Card - Used 2 -->
+                        <div class="card reservation-card used">
+                            <div class="reservation-header">
+                                <div class="reservation-icon used">✅</div>
+                                <div class="reservation-info">
+                                    <h3 class="reservation-title">استخر و سونا المپیک</h3>
+                                    <div class="reservation-center">📍 مرکز ورزشی المپیک</div>
+                                    <div class="reservation-meta">
+                                        <div class="meta-item">📅 1403/08/10</div>
+                                        <div class="meta-item">🕐 16:00 - 18:00</div>
+                                        <div class="meta-item">💰 150,000 تومان</div>
+                                    </div>
+                                </div>
+                                <div class="reservation-actions">
+                                    <span class="badge badge-success">استفاده شده</span>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline">
+                                <div class="timeline-item completed">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">رزرو ثبت شد</div>
+                                    <div class="timeline-time">1403/08/05</div>
+                                </div>
+                                <div class="timeline-item completed">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">مراجعه به مرکز</div>
+                                    <div class="timeline-time">1403/08/10 - 16:00</div>
+                                </div>
+                                <div class="timeline-item completed">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">ثبت توسط مرکز</div>
+                                    <div class="timeline-time">1403/08/10 - 18:00</div>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-2" style="margin-top: var(--space-4);">
+                                <button class="btn btn-outline btn-sm w-full">📄 دریافت فاکتور</button>
+                                <button class="btn btn-primary btn-sm w-full">⭐ ثبت امتیاز</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Cancelled Reservations (Hidden by default) -->
+                <div id="cancelledTab" class="hidden">
+                    <div class="grid grid-cols-2" style="gap: var(--space-6);">
+                        
+                        <div class="card reservation-card cancelled">
+                            <div class="reservation-header">
+                                <div class="reservation-icon cancelled">❌</div>
+                                <div class="reservation-info">
+                                    <h3 class="reservation-title">کلاس یوگا</h3>
+                                    <div class="reservation-center">📍 مرکز آرامش ذهن</div>
+                                    <div class="reservation-meta">
+                                        <div class="meta-item">📅 1403/08/25</div>
+                                        <div class="meta-item">💰 280,000 تومان</div>
+                                    </div>
+                                </div>
+                                <div class="reservation-actions">
+                                    <span class="badge badge-error">لغو شده</span>
+                                </div>
+                            </div>
+                            
+                            <div class="alert-box alert-info">
+                                <div class="text-sm">
+                                    <strong>💰 بازگشت وجه:</strong> مبلغ به کیف پول شما بازگردانده شد
+                                </div>
+                                <div class="text-sm" style="margin-top: var(--space-2);">
+                                    <strong>📅 تاریخ لغو:</strong> 1403/08/23
+                                </div>
+                            </div>
+
+                            <div class="flex gap-2" style="margin-top: var(--space-4);">
+                                <button class="btn btn-outline btn-sm w-full">📄 مشاهده جزئیات</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- No-Show Reservations (Hidden by default) -->
+                <div id="noshowTab" class="hidden">
+                    <div class="grid grid-cols-2" style="gap: var(--space-6);">
+                        
+                        <div class="card reservation-card noshow">
+                            <div class="reservation-header">
+                                <div class="reservation-icon noshow">⚠️</div>
+                                <div class="reservation-info">
+                                    <h3 class="reservation-title">باشگاه ورزشی پاور</h3>
+                                    <div class="reservation-center">📍 باشگاه پاور فیتنس</div>
+                                    <div class="reservation-meta">
+                                        <div class="meta-item">📅 1403/07/15</div>
+                                        <div class="meta-item">💰 450,000 تومان</div>
+                                    </div>
+                                </div>
+                                <div class="reservation-actions">
+                                    <span class="badge badge-warning">عدم مراجعه</span>
+                                </div>
+                            </div>
+                            
+                            <div class="alert-box alert-warning">
+                                <div class="text-sm">
+                                    <strong>⚠️ جریمه No-Show:</strong> 70% مبلغ کسر شد
+                                </div>
+                                <div class="text-sm" style="margin-top: var(--space-2);">
+                                    <strong>💰 بازگشت به کیف پول:</strong> 135,000 تومان
+                                </div>
+                            </div>
+
+                            <div class="flex gap-2" style="margin-top: var(--space-4);">
+                                <button class="btn btn-outline btn-sm w-full">📄 مشاهده جزئیات</button>
+                                <button class="btn btn-primary btn-sm w-full">📝 ثبت اعتراض</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Empty State Example (Hidden) -->
+                <div id="emptyState" class="hidden">
+                    <div class="empty-state">
+                        <div class="empty-icon">📅</div>
+                        <h3 class="empty-title">هیچ رزروی وجود ندارد</h3>
+                        <p class="empty-text">شما هنوز هیچ رزروی انجام نداده‌اید. از خدمات رفاهی لذت ببرید!</p>
+                        <a href="employee-services.html" class="btn btn-primary">مشاهده خدمات</a>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Cancel Confirmation Modal -->
+    <div class="modal-overlay" id="cancelModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="font-bold" style="font-size: 1.25rem;">لغو رزرو</h3>
+                <div class="btn-icon" onclick="closeCancelModal()" style="width: 32px; height: 32px;">✕</div>
+            </div>
+            <div class="modal-body">
+                <div class="alert-box alert-warning">
+                    <div class="font-bold" style="margin-bottom: var(--space-2);">⚠️ توجه</div>
+                    <p class="text-sm">
+                        لغو رزرو کمتر از 24 ساعت قبل از زمان استفاده، شامل 50% جریمه می‌شود.
+                    </p>
+                </div>
+                <p class="text-muted">
+                    آیا مطمئن هستید که می‌خواهید این رزرو را لغو کنید؟ مبلغ پس از کسر جریمه به کیف پول شما بازگردانده می‌شود.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeCancelModal()">انصراف</button>
+                <button class="btn btn-danger" onclick="confirmCancel()">تأیید لغو</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        
+        document.addEventListener('click', function(e) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-toggle');
+            if (window.innerWidth <= 1024) {
+                if (!sidebar.contains(e.target) && !toggle.contains(e.target)) {
+                    sidebar.classList.remove('open');
+                }
+            }
+        });
+
+        // Active nav item
+        const navItems = document.querySelectorAll('.nav-item');
+        const currentPath = window.location.pathname.split('/').pop();
+        navItems.forEach(item => {
+            const href = item.getAttribute('href');
+            if (href === currentPath) {
+                navItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+            }
+        });
+
+        // Tab switching
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.getElementById('activeTab').classList.add('hidden');
+            document.getElementById('usedTab').classList.add('hidden');
+            document.getElementById('cancelledTab').classList.add('hidden');
+            document.getElementById('noshowTab').classList.add('hidden');
+            
+            // Remove active from all tabs
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabName + 'Tab').classList.remove('hidden');
+            
+            // Set active tab
+            event.currentTarget.classList.add('active');
+        }
+
+        // Copy code function
+        function copyCode(code) {
+            navigator.clipboard.writeText(code).then(() => {
+                alert('کد ' + code + ' در حافظه کپی شد');
+            });
+        }
+
+        // Cancel modal functions
+        let currentReservationId = null;
+
+        function openCancelModal(reservationId) {
+            currentReservationId = reservationId;
+            document.getElementById('cancelModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCancelModal() {
+            document.getElementById('cancelModal').classList.remove('active');
+            document.body.style.overflow = '';
+            currentReservationId = null;
+        }
+
+        function confirmCancel() {
+            if (currentReservationId) {
+                alert('رزرو با موفقیت لغو شد.\nمبلغ پس از کسر جریمه به کیف پول شما بازگردانده می‌شود.');
+                closeCancelModal();
+                // In real app, would make API call here
+            }
+        }
+
+        // Close modal on outside click
+        document.getElementById('cancelModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeCancelModal();
+            }
+        });
+
+        // Escape key to close modal
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeCancelModal();
+            }
+        });
+    </script>
+    
+    <style>
+        @media(min-width: 768px) { .hidden-mobile { display: block !important; } }
+    </style>
+</body>
+</html>
